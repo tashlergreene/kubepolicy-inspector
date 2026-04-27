@@ -1,0 +1,12 @@
+{
+  "schema_version": "observed_flow_graph.v3",
+  "identity_mode": "workload",
+  "nodes": [],
+  "edges": [],
+  "summary": {
+    "nodes_total": 0,
+    "edges_total": 0,
+    "pod_nodes_total": 0,
+    "service_nodes_total": 0
+  }
+}

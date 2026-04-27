@@ -1,0 +1,529 @@
+{
+  "schema_version": "policy_allowed_graph.v3",
+  "identity_mode": "workload",
+  "edges": [
+    {
+      "src": "pod:team-b/reporter-b",
+      "dst": "pod:team-a/api-a",
+      "protocol": "TCP",
+      "dst_port": 8080,
+      "rule_ids": [
+        "team-a/allow-api-ingress:ingress:0"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-api-ingress:ingress:0",
+          "source_rule_key": "team-a/allow-api-ingress:ingress:0",
+          "source_rule_index": 0,
+          "direction": "Ingress",
+          "policy_name": "allow-api-ingress",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Ingress"
+          ],
+          "peer_scope_type": "namespace_selector_all_pods",
+          "peer_resolved_count": 1,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": true,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "namespace_selector_all_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": false,
+          "port_broad_reasons": []
+        }
+      ]
+    }
+  ],
+  "policy_inventory": [
+    {
+      "policy_namespace": "team-a",
+      "policy_name": "default-deny-team-a-ingress",
+      "policy_uid": null,
+      "policy_kind": "NetworkPolicy",
+      "api_version": "networking.k8s.io/v1",
+      "pod_selector": {},
+      "policy_types": [
+        "Ingress"
+      ],
+      "original_doc": {
+        "apiVersion": "networking.k8s.io/v1",
+        "kind": "NetworkPolicy",
+        "metadata": {
+          "name": "default-deny-team-a-ingress",
+          "namespace": "team-a"
+        },
+        "spec": {
+          "podSelector": {},
+          "policyTypes": [
+            "Ingress"
+          ]
+        }
+      },
+      "ingress_rules": [],
+      "egress_rules": []
+    },
+    {
+      "policy_namespace": "team-a",
+      "policy_name": "allow-api-ingress",
+      "policy_uid": null,
+      "policy_kind": "NetworkPolicy",
+      "api_version": "networking.k8s.io/v1",
+      "pod_selector": {
+        "matchLabels": {
+          "role": "api"
+        }
+      },
+      "policy_types": [
+        "Ingress"
+      ],
+      "original_doc": {
+        "apiVersion": "networking.k8s.io/v1",
+        "kind": "NetworkPolicy",
+        "metadata": {
+          "name": "allow-api-ingress",
+          "namespace": "team-a"
+        },
+        "spec": {
+          "podSelector": {
+            "matchLabels": {
+              "role": "api"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ],
+          "ingress": [
+            {
+              "from": [
+                {
+                  "namespaceSelector": {
+                    "matchLabels": {
+                      "access-group": "shared"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "protocol": "TCP",
+                  "port": 8080
+                }
+              ]
+            },
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "role": "client"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "protocol": "TCP",
+                  "port": 8080
+                }
+              ]
+            },
+            {
+              "from": [
+                {
+                  "namespaceSelector": {
+                    "matchLabels": {
+                      "access-group": "shared"
+                    }
+                  },
+                  "podSelector": {
+                    "matchLabels": {
+                      "role": "debug"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "protocol": "TCP",
+                  "port": 8080
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "ingress_rules": [
+        {
+          "source_rule_key": "team-a/allow-api-ingress:ingress:0",
+          "rule_id": "team-a/allow-api-ingress:ingress:0",
+          "direction": "Ingress",
+          "source_rule_index": 0,
+          "raw_rule": {
+            "from": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "access-group": "shared"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "protocol": "TCP",
+                "port": 8080
+              }
+            ]
+          }
+        },
+        {
+          "source_rule_key": "team-a/allow-api-ingress:ingress:1",
+          "rule_id": "team-a/allow-api-ingress:ingress:1",
+          "direction": "Ingress",
+          "source_rule_index": 1,
+          "raw_rule": {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "role": "client"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "protocol": "TCP",
+                "port": 8080
+              }
+            ]
+          }
+        },
+        {
+          "source_rule_key": "team-a/allow-api-ingress:ingress:2",
+          "rule_id": "team-a/allow-api-ingress:ingress:2",
+          "direction": "Ingress",
+          "source_rule_index": 2,
+          "raw_rule": {
+            "from": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "access-group": "shared"
+                  }
+                },
+                "podSelector": {
+                  "matchLabels": {
+                    "role": "debug"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "protocol": "TCP",
+                "port": 8080
+              }
+            ]
+          }
+        }
+      ],
+      "egress_rules": []
+    },
+    {
+      "policy_namespace": "team-a",
+      "policy_name": "allow-client-egress",
+      "policy_uid": null,
+      "policy_kind": "NetworkPolicy",
+      "api_version": "networking.k8s.io/v1",
+      "pod_selector": {
+        "matchLabels": {
+          "role": "client"
+        }
+      },
+      "policy_types": [
+        "Egress"
+      ],
+      "original_doc": {
+        "apiVersion": "networking.k8s.io/v1",
+        "kind": "NetworkPolicy",
+        "metadata": {
+          "name": "allow-client-egress",
+          "namespace": "team-a"
+        },
+        "spec": {
+          "podSelector": {
+            "matchLabels": {
+              "role": "client"
+            }
+          },
+          "policyTypes": [
+            "Egress"
+          ],
+          "egress": [
+            {
+              "to": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "role": "api"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "protocol": "TCP",
+                  "port": 8080
+                }
+              ]
+            },
+            {
+              "to": [
+                {
+                  "namespaceSelector": {
+                    "matchLabels": {
+                      "access-group": "shared"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "protocol": "TCP",
+                  "port": 8080
+                }
+              ]
+            },
+            {
+              "to": [
+                {
+                  "namespaceSelector": {
+                    "matchLabels": {
+                      "kubernetes.io/metadata.name": "kube-system"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "protocol": "UDP",
+                  "port": 53
+                },
+                {
+                  "protocol": "TCP",
+                  "port": 53
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "ingress_rules": [],
+      "egress_rules": [
+        {
+          "source_rule_key": "team-a/allow-client-egress:egress:0",
+          "rule_id": "team-a/allow-client-egress:egress:0",
+          "direction": "Egress",
+          "source_rule_index": 0,
+          "raw_rule": {
+            "to": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "role": "api"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "protocol": "TCP",
+                "port": 8080
+              }
+            ]
+          }
+        },
+        {
+          "source_rule_key": "team-a/allow-client-egress:egress:1",
+          "rule_id": "team-a/allow-client-egress:egress:1",
+          "direction": "Egress",
+          "source_rule_index": 1,
+          "raw_rule": {
+            "to": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "access-group": "shared"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "protocol": "TCP",
+                "port": 8080
+              }
+            ]
+          }
+        },
+        {
+          "source_rule_key": "team-a/allow-client-egress:egress:2",
+          "rule_id": "team-a/allow-client-egress:egress:2",
+          "direction": "Egress",
+          "source_rule_index": 2,
+          "raw_rule": {
+            "to": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "kubernetes.io/metadata.name": "kube-system"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "protocol": "UDP",
+                "port": 53
+              },
+              {
+                "protocol": "TCP",
+                "port": 53
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "ingress_selected_workloads": [
+      "pod:team-a/api-a"
+    ],
+    "egress_selected_workloads": [],
+    "ingress_policy_details": {
+      "pod:team-a/api-a": [
+        "team-a/allow-api-ingress",
+        "team-a/default-deny-team-a-ingress"
+      ]
+    },
+    "egress_policy_details": {}
+  },
+  "workloads": [
+    {
+      "id": "pod:kube-system/helm-install-traefik",
+      "namespace": "kube-system",
+      "stable_name": "helm-install-traefik",
+      "labels": {
+        "batch.kubernetes.io/controller-uid": "2a00b3fe-3a1d-4c98-af4c-6eb8dbe5c4c1",
+        "batch.kubernetes.io/job-name": "helm-install-traefik",
+        "controller-uid": "2a00b3fe-3a1d-4c98-af4c-6eb8dbe5c4c1",
+        "helmcharts.helm.cattle.io/chart": "traefik",
+        "job-name": "helm-install-traefik"
+      }
+    },
+    {
+      "id": "pod:kube-system/helm-install-traefik-crd",
+      "namespace": "kube-system",
+      "stable_name": "helm-install-traefik-crd",
+      "labels": {
+        "batch.kubernetes.io/controller-uid": "92ad119f-ccf1-423f-b833-740e0a016372",
+        "batch.kubernetes.io/job-name": "helm-install-traefik-crd",
+        "controller-uid": "92ad119f-ccf1-423f-b833-740e0a016372",
+        "helmcharts.helm.cattle.io/chart": "traefik-crd",
+        "job-name": "helm-install-traefik-crd"
+      }
+    },
+    {
+      "id": "pod:kube-system/kube-dns",
+      "namespace": "kube-system",
+      "stable_name": "kube-dns",
+      "labels": {
+        "k8s-app": "kube-dns",
+        "pod-template-hash": "695cbbfcb9"
+      }
+    },
+    {
+      "id": "pod:kube-system/local-path-provisioner",
+      "namespace": "kube-system",
+      "stable_name": "local-path-provisioner",
+      "labels": {
+        "app": "local-path-provisioner",
+        "pod-template-hash": "546dfc6456"
+      }
+    },
+    {
+      "id": "pod:kube-system/metrics-server",
+      "namespace": "kube-system",
+      "stable_name": "metrics-server",
+      "labels": {
+        "k8s-app": "metrics-server",
+        "pod-template-hash": "c8774f4f4"
+      }
+    },
+    {
+      "id": "pod:kube-system/svclb-traefik-1742bec9",
+      "namespace": "kube-system",
+      "stable_name": "svclb-traefik-1742bec9",
+      "labels": {
+        "app": "svclb-traefik-1742bec9",
+        "controller-revision-hash": "7d89c8c4",
+        "pod-template-generation": "1",
+        "svccontroller.k3s.cattle.io/svcname": "traefik",
+        "svccontroller.k3s.cattle.io/svcnamespace": "kube-system"
+      }
+    },
+    {
+      "id": "pod:kube-system/traefik",
+      "namespace": "kube-system",
+      "stable_name": "traefik",
+      "labels": {
+        "app.kubernetes.io/instance": "traefik-kube-system",
+        "app.kubernetes.io/managed-by": "Helm",
+        "app.kubernetes.io/name": "traefik",
+        "helm.sh/chart": "traefik-38.0.201_up38.0.2",
+        "pod-template-hash": "55db578d67"
+      }
+    },
+    {
+      "id": "pod:team-a/api-a",
+      "namespace": "team-a",
+      "stable_name": "api-a",
+      "labels": {
+        "app": "api-a",
+        "app.kubernetes.io/name": "api-a",
+        "pod-template-hash": "68d7f7f845",
+        "role": "api"
+      }
+    },
+    {
+      "id": "pod:team-b/reporter-b",
+      "namespace": "team-b",
+      "stable_name": "reporter-b",
+      "labels": {
+        "app": "reporter-b",
+        "app.kubernetes.io/name": "reporter-b",
+        "pod-template-hash": "667745668f",
+        "role": "reporter"
+      }
+    },
+    {
+      "id": "pod:team-c/outsider-c",
+      "namespace": "team-c",
+      "stable_name": "outsider-c",
+      "labels": {
+        "app": "outsider-c",
+        "app.kubernetes.io/name": "outsider-c",
+        "pod-template-hash": "67667b6db6",
+        "role": "outsider"
+      }
+    }
+  ]
+}

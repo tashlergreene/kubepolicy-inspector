@@ -1,0 +1,615 @@
+{
+  "schema_version": "kpi_recommendation_bundle.v3",
+  "summary": {
+    "recommendations_total": 18,
+    "high_severity_total": 18,
+    "medium_severity_total": 0,
+    "low_severity_total": 0,
+    "remove_unused_rule_total": 0,
+    "tighten_existing_rule_total": 0,
+    "tightened_policy_yaml_total": 0,
+    "missing_allow_total": 18,
+    "yaml_documents_total": 18
+  },
+  "inputs": {
+    "compare_graphs_used": "./kpi-eval-20s/window4-batch-missing/compare/compare.json",
+    "allowed_graph_used": "./kpi-eval-20s/window4-batch-missing/policy-graph.json",
+    "aggregate_windows_used": "./kpi-eval-20s/aggregate/aggregated_windows.json"
+  },
+  "recommendations": [
+    {
+      "recommendation_id": "1511d97b0a4d",
+      "type": "missing_allow_for_observed_dependency",
+      "title": "Add allow rule for newly observed or currently blocked dependency",
+      "severity": "high",
+      "confidence": "medium",
+      "action": "create_networkpolicy_allow",
+      "policy_namespace": "team-a",
+      "policy_name": null,
+      "rule_id": null,
+      "direction": "Ingress",
+      "rationale": "Observed traffic from pod:team-d/batch-d to pod:team-a/api-a on 38068/TCP did not match any allowed policy edge. If this dependency is legitimate, add an explicit allow policy.",
+      "evidence": {
+        "unmatched_observed_count": 1,
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 38068,
+        "protocol": "TCP",
+        "sample_edges": [
+          "pod:team-d/batch-d -> pod:team-a/api-a:38068/TCP"
+        ]
+      },
+      "proposed_change": {
+        "operation": "create_networkpolicy_allow",
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 38068,
+        "protocol": "TCP",
+        "generated_policy_name": "allow-09da30ef2fd5",
+        "generated_policy_namespace": "team-a"
+      },
+      "yaml_preview": "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: allow-09da30ef2fd5\n  namespace: team-a\n  labels:\n    app.kubernetes.io/managed-by: kube-policy-inspector\n  annotations:\n    kube-policy-inspector/generated: 'true'\n    kube-policy-inspector/recommendation-type: missing-allow\nspec:\n  podSelector:\n    matchLabels:\n      app.kubernetes.io/name: api-a\n  policyTypes:\n  - Ingress\n  ingress:\n  - from:\n    - namespaceSelector:\n        matchLabels:\n          kubernetes.io/metadata.name: team-d\n      podSelector:\n        matchLabels:\n          app.kubernetes.io/name: batch-d\n    ports:\n    - protocol: TCP\n      port: 38068\n"
+    },
+    {
+      "recommendation_id": "21119b39da84",
+      "type": "missing_allow_for_observed_dependency",
+      "title": "Add allow rule for newly observed or currently blocked dependency",
+      "severity": "high",
+      "confidence": "medium",
+      "action": "create_networkpolicy_allow",
+      "policy_namespace": "team-a",
+      "policy_name": null,
+      "rule_id": null,
+      "direction": "Ingress",
+      "rationale": "Observed traffic from pod:team-d/batch-d to pod:team-a/api-a on 35296/TCP did not match any allowed policy edge. If this dependency is legitimate, add an explicit allow policy.",
+      "evidence": {
+        "unmatched_observed_count": 1,
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 35296,
+        "protocol": "TCP",
+        "sample_edges": [
+          "pod:team-d/batch-d -> pod:team-a/api-a:35296/TCP"
+        ]
+      },
+      "proposed_change": {
+        "operation": "create_networkpolicy_allow",
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 35296,
+        "protocol": "TCP",
+        "generated_policy_name": "allow-04fe165520e1",
+        "generated_policy_namespace": "team-a"
+      },
+      "yaml_preview": "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: allow-04fe165520e1\n  namespace: team-a\n  labels:\n    app.kubernetes.io/managed-by: kube-policy-inspector\n  annotations:\n    kube-policy-inspector/generated: 'true'\n    kube-policy-inspector/recommendation-type: missing-allow\nspec:\n  podSelector:\n    matchLabels:\n      app.kubernetes.io/name: api-a\n  policyTypes:\n  - Ingress\n  ingress:\n  - from:\n    - namespaceSelector:\n        matchLabels:\n          kubernetes.io/metadata.name: team-d\n      podSelector:\n        matchLabels:\n          app.kubernetes.io/name: batch-d\n    ports:\n    - protocol: TCP\n      port: 35296\n"
+    },
+    {
+      "recommendation_id": "254255287988",
+      "type": "missing_allow_for_observed_dependency",
+      "title": "Add allow rule for newly observed or currently blocked dependency",
+      "severity": "high",
+      "confidence": "medium",
+      "action": "create_networkpolicy_allow",
+      "policy_namespace": "team-a",
+      "policy_name": null,
+      "rule_id": null,
+      "direction": "Ingress",
+      "rationale": "Observed traffic from pod:team-d/batch-d to pod:team-a/api-a on 33310/TCP did not match any allowed policy edge. If this dependency is legitimate, add an explicit allow policy.",
+      "evidence": {
+        "unmatched_observed_count": 1,
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 33310,
+        "protocol": "TCP",
+        "sample_edges": [
+          "pod:team-d/batch-d -> pod:team-a/api-a:33310/TCP"
+        ]
+      },
+      "proposed_change": {
+        "operation": "create_networkpolicy_allow",
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 33310,
+        "protocol": "TCP",
+        "generated_policy_name": "allow-2293338cf4db",
+        "generated_policy_namespace": "team-a"
+      },
+      "yaml_preview": "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: allow-2293338cf4db\n  namespace: team-a\n  labels:\n    app.kubernetes.io/managed-by: kube-policy-inspector\n  annotations:\n    kube-policy-inspector/generated: 'true'\n    kube-policy-inspector/recommendation-type: missing-allow\nspec:\n  podSelector:\n    matchLabels:\n      app.kubernetes.io/name: api-a\n  policyTypes:\n  - Ingress\n  ingress:\n  - from:\n    - namespaceSelector:\n        matchLabels:\n          kubernetes.io/metadata.name: team-d\n      podSelector:\n        matchLabels:\n          app.kubernetes.io/name: batch-d\n    ports:\n    - protocol: TCP\n      port: 33310\n"
+    },
+    {
+      "recommendation_id": "287dfea6dfb8",
+      "type": "missing_allow_for_observed_dependency",
+      "title": "Add allow rule for newly observed or currently blocked dependency",
+      "severity": "high",
+      "confidence": "medium",
+      "action": "create_networkpolicy_allow",
+      "policy_namespace": "team-a",
+      "policy_name": null,
+      "rule_id": null,
+      "direction": "Ingress",
+      "rationale": "Observed traffic from pod:team-d/batch-d to pod:team-a/api-a on 42418/TCP did not match any allowed policy edge. If this dependency is legitimate, add an explicit allow policy.",
+      "evidence": {
+        "unmatched_observed_count": 1,
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 42418,
+        "protocol": "TCP",
+        "sample_edges": [
+          "pod:team-d/batch-d -> pod:team-a/api-a:42418/TCP"
+        ]
+      },
+      "proposed_change": {
+        "operation": "create_networkpolicy_allow",
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 42418,
+        "protocol": "TCP",
+        "generated_policy_name": "allow-c81810fa5b9b",
+        "generated_policy_namespace": "team-a"
+      },
+      "yaml_preview": "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: allow-c81810fa5b9b\n  namespace: team-a\n  labels:\n    app.kubernetes.io/managed-by: kube-policy-inspector\n  annotations:\n    kube-policy-inspector/generated: 'true'\n    kube-policy-inspector/recommendation-type: missing-allow\nspec:\n  podSelector:\n    matchLabels:\n      app.kubernetes.io/name: api-a\n  policyTypes:\n  - Ingress\n  ingress:\n  - from:\n    - namespaceSelector:\n        matchLabels:\n          kubernetes.io/metadata.name: team-d\n      podSelector:\n        matchLabels:\n          app.kubernetes.io/name: batch-d\n    ports:\n    - protocol: TCP\n      port: 42418\n"
+    },
+    {
+      "recommendation_id": "343104dd1c00",
+      "type": "missing_allow_for_observed_dependency",
+      "title": "Add allow rule for newly observed or currently blocked dependency",
+      "severity": "high",
+      "confidence": "medium",
+      "action": "create_networkpolicy_allow",
+      "policy_namespace": "team-a",
+      "policy_name": null,
+      "rule_id": null,
+      "direction": "Ingress",
+      "rationale": "Observed traffic from pod:team-d/batch-d to pod:team-a/api-a on 33354/TCP did not match any allowed policy edge. If this dependency is legitimate, add an explicit allow policy.",
+      "evidence": {
+        "unmatched_observed_count": 1,
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 33354,
+        "protocol": "TCP",
+        "sample_edges": [
+          "pod:team-d/batch-d -> pod:team-a/api-a:33354/TCP"
+        ]
+      },
+      "proposed_change": {
+        "operation": "create_networkpolicy_allow",
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 33354,
+        "protocol": "TCP",
+        "generated_policy_name": "allow-568099176fc8",
+        "generated_policy_namespace": "team-a"
+      },
+      "yaml_preview": "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: allow-568099176fc8\n  namespace: team-a\n  labels:\n    app.kubernetes.io/managed-by: kube-policy-inspector\n  annotations:\n    kube-policy-inspector/generated: 'true'\n    kube-policy-inspector/recommendation-type: missing-allow\nspec:\n  podSelector:\n    matchLabels:\n      app.kubernetes.io/name: api-a\n  policyTypes:\n  - Ingress\n  ingress:\n  - from:\n    - namespaceSelector:\n        matchLabels:\n          kubernetes.io/metadata.name: team-d\n      podSelector:\n        matchLabels:\n          app.kubernetes.io/name: batch-d\n    ports:\n    - protocol: TCP\n      port: 33354\n"
+    },
+    {
+      "recommendation_id": "4b0afc26d8cc",
+      "type": "missing_allow_for_observed_dependency",
+      "title": "Add allow rule for newly observed or currently blocked dependency",
+      "severity": "high",
+      "confidence": "medium",
+      "action": "create_networkpolicy_allow",
+      "policy_namespace": "team-a",
+      "policy_name": null,
+      "rule_id": null,
+      "direction": "Ingress",
+      "rationale": "Observed traffic from pod:team-d/batch-d to pod:team-a/api-a on 35306/TCP did not match any allowed policy edge. If this dependency is legitimate, add an explicit allow policy.",
+      "evidence": {
+        "unmatched_observed_count": 1,
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 35306,
+        "protocol": "TCP",
+        "sample_edges": [
+          "pod:team-d/batch-d -> pod:team-a/api-a:35306/TCP"
+        ]
+      },
+      "proposed_change": {
+        "operation": "create_networkpolicy_allow",
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 35306,
+        "protocol": "TCP",
+        "generated_policy_name": "allow-ff2fcff4acc0",
+        "generated_policy_namespace": "team-a"
+      },
+      "yaml_preview": "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: allow-ff2fcff4acc0\n  namespace: team-a\n  labels:\n    app.kubernetes.io/managed-by: kube-policy-inspector\n  annotations:\n    kube-policy-inspector/generated: 'true'\n    kube-policy-inspector/recommendation-type: missing-allow\nspec:\n  podSelector:\n    matchLabels:\n      app.kubernetes.io/name: api-a\n  policyTypes:\n  - Ingress\n  ingress:\n  - from:\n    - namespaceSelector:\n        matchLabels:\n          kubernetes.io/metadata.name: team-d\n      podSelector:\n        matchLabels:\n          app.kubernetes.io/name: batch-d\n    ports:\n    - protocol: TCP\n      port: 35306\n"
+    },
+    {
+      "recommendation_id": "54410f7bd794",
+      "type": "missing_allow_for_observed_dependency",
+      "title": "Add allow rule for newly observed or currently blocked dependency",
+      "severity": "high",
+      "confidence": "medium",
+      "action": "create_networkpolicy_allow",
+      "policy_namespace": "team-a",
+      "policy_name": null,
+      "rule_id": null,
+      "direction": "Ingress",
+      "rationale": "Observed traffic from pod:team-d/batch-d to pod:team-a/api-a on 35282/TCP did not match any allowed policy edge. If this dependency is legitimate, add an explicit allow policy.",
+      "evidence": {
+        "unmatched_observed_count": 1,
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 35282,
+        "protocol": "TCP",
+        "sample_edges": [
+          "pod:team-d/batch-d -> pod:team-a/api-a:35282/TCP"
+        ]
+      },
+      "proposed_change": {
+        "operation": "create_networkpolicy_allow",
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 35282,
+        "protocol": "TCP",
+        "generated_policy_name": "allow-6355e9d20fc6",
+        "generated_policy_namespace": "team-a"
+      },
+      "yaml_preview": "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: allow-6355e9d20fc6\n  namespace: team-a\n  labels:\n    app.kubernetes.io/managed-by: kube-policy-inspector\n  annotations:\n    kube-policy-inspector/generated: 'true'\n    kube-policy-inspector/recommendation-type: missing-allow\nspec:\n  podSelector:\n    matchLabels:\n      app.kubernetes.io/name: api-a\n  policyTypes:\n  - Ingress\n  ingress:\n  - from:\n    - namespaceSelector:\n        matchLabels:\n          kubernetes.io/metadata.name: team-d\n      podSelector:\n        matchLabels:\n          app.kubernetes.io/name: batch-d\n    ports:\n    - protocol: TCP\n      port: 35282\n"
+    },
+    {
+      "recommendation_id": "752639a9caaa",
+      "type": "missing_allow_for_observed_dependency",
+      "title": "Add allow rule for newly observed or currently blocked dependency",
+      "severity": "high",
+      "confidence": "medium",
+      "action": "create_networkpolicy_allow",
+      "policy_namespace": "team-a",
+      "policy_name": null,
+      "rule_id": null,
+      "direction": "Ingress",
+      "rationale": "Observed traffic from pod:team-d/batch-d to pod:team-a/api-a on 42436/TCP did not match any allowed policy edge. If this dependency is legitimate, add an explicit allow policy.",
+      "evidence": {
+        "unmatched_observed_count": 1,
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 42436,
+        "protocol": "TCP",
+        "sample_edges": [
+          "pod:team-d/batch-d -> pod:team-a/api-a:42436/TCP"
+        ]
+      },
+      "proposed_change": {
+        "operation": "create_networkpolicy_allow",
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 42436,
+        "protocol": "TCP",
+        "generated_policy_name": "allow-5422179d53a3",
+        "generated_policy_namespace": "team-a"
+      },
+      "yaml_preview": "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: allow-5422179d53a3\n  namespace: team-a\n  labels:\n    app.kubernetes.io/managed-by: kube-policy-inspector\n  annotations:\n    kube-policy-inspector/generated: 'true'\n    kube-policy-inspector/recommendation-type: missing-allow\nspec:\n  podSelector:\n    matchLabels:\n      app.kubernetes.io/name: api-a\n  policyTypes:\n  - Ingress\n  ingress:\n  - from:\n    - namespaceSelector:\n        matchLabels:\n          kubernetes.io/metadata.name: team-d\n      podSelector:\n        matchLabels:\n          app.kubernetes.io/name: batch-d\n    ports:\n    - protocol: TCP\n      port: 42436\n"
+    },
+    {
+      "recommendation_id": "85b4b798fc15",
+      "type": "missing_allow_for_observed_dependency",
+      "title": "Add allow rule for newly observed or currently blocked dependency",
+      "severity": "high",
+      "confidence": "medium",
+      "action": "create_networkpolicy_allow",
+      "policy_namespace": "team-a",
+      "policy_name": null,
+      "rule_id": null,
+      "direction": "Ingress",
+      "rationale": "Observed traffic from pod:team-d/batch-d to pod:team-a/api-a on 38052/TCP did not match any allowed policy edge. If this dependency is legitimate, add an explicit allow policy.",
+      "evidence": {
+        "unmatched_observed_count": 1,
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 38052,
+        "protocol": "TCP",
+        "sample_edges": [
+          "pod:team-d/batch-d -> pod:team-a/api-a:38052/TCP"
+        ]
+      },
+      "proposed_change": {
+        "operation": "create_networkpolicy_allow",
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 38052,
+        "protocol": "TCP",
+        "generated_policy_name": "allow-a6d032f749c2",
+        "generated_policy_namespace": "team-a"
+      },
+      "yaml_preview": "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: allow-a6d032f749c2\n  namespace: team-a\n  labels:\n    app.kubernetes.io/managed-by: kube-policy-inspector\n  annotations:\n    kube-policy-inspector/generated: 'true'\n    kube-policy-inspector/recommendation-type: missing-allow\nspec:\n  podSelector:\n    matchLabels:\n      app.kubernetes.io/name: api-a\n  policyTypes:\n  - Ingress\n  ingress:\n  - from:\n    - namespaceSelector:\n        matchLabels:\n          kubernetes.io/metadata.name: team-d\n      podSelector:\n        matchLabels:\n          app.kubernetes.io/name: batch-d\n    ports:\n    - protocol: TCP\n      port: 38052\n"
+    },
+    {
+      "recommendation_id": "a22fe0cb2a55",
+      "type": "missing_allow_for_observed_dependency",
+      "title": "Add allow rule for newly observed or currently blocked dependency",
+      "severity": "high",
+      "confidence": "medium",
+      "action": "create_networkpolicy_allow",
+      "policy_namespace": "team-a",
+      "policy_name": null,
+      "rule_id": null,
+      "direction": "Ingress",
+      "rationale": "Observed traffic from pod:team-d/batch-d to pod:team-a/api-a on 33338/TCP did not match any allowed policy edge. If this dependency is legitimate, add an explicit allow policy.",
+      "evidence": {
+        "unmatched_observed_count": 1,
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 33338,
+        "protocol": "TCP",
+        "sample_edges": [
+          "pod:team-d/batch-d -> pod:team-a/api-a:33338/TCP"
+        ]
+      },
+      "proposed_change": {
+        "operation": "create_networkpolicy_allow",
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 33338,
+        "protocol": "TCP",
+        "generated_policy_name": "allow-e04f5ee7aa68",
+        "generated_policy_namespace": "team-a"
+      },
+      "yaml_preview": "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: allow-e04f5ee7aa68\n  namespace: team-a\n  labels:\n    app.kubernetes.io/managed-by: kube-policy-inspector\n  annotations:\n    kube-policy-inspector/generated: 'true'\n    kube-policy-inspector/recommendation-type: missing-allow\nspec:\n  podSelector:\n    matchLabels:\n      app.kubernetes.io/name: api-a\n  policyTypes:\n  - Ingress\n  ingress:\n  - from:\n    - namespaceSelector:\n        matchLabels:\n          kubernetes.io/metadata.name: team-d\n      podSelector:\n        matchLabels:\n          app.kubernetes.io/name: batch-d\n    ports:\n    - protocol: TCP\n      port: 33338\n"
+    },
+    {
+      "recommendation_id": "a4e9d53a7d62",
+      "type": "missing_allow_for_observed_dependency",
+      "title": "Add allow rule for newly observed or currently blocked dependency",
+      "severity": "high",
+      "confidence": "medium",
+      "action": "create_networkpolicy_allow",
+      "policy_namespace": "team-a",
+      "policy_name": null,
+      "rule_id": null,
+      "direction": "Ingress",
+      "rationale": "Observed traffic from pod:team-d/batch-d to pod:team-a/api-a on 35304/TCP did not match any allowed policy edge. If this dependency is legitimate, add an explicit allow policy.",
+      "evidence": {
+        "unmatched_observed_count": 1,
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 35304,
+        "protocol": "TCP",
+        "sample_edges": [
+          "pod:team-d/batch-d -> pod:team-a/api-a:35304/TCP"
+        ]
+      },
+      "proposed_change": {
+        "operation": "create_networkpolicy_allow",
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 35304,
+        "protocol": "TCP",
+        "generated_policy_name": "allow-ec6f10c10fd2",
+        "generated_policy_namespace": "team-a"
+      },
+      "yaml_preview": "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: allow-ec6f10c10fd2\n  namespace: team-a\n  labels:\n    app.kubernetes.io/managed-by: kube-policy-inspector\n  annotations:\n    kube-policy-inspector/generated: 'true'\n    kube-policy-inspector/recommendation-type: missing-allow\nspec:\n  podSelector:\n    matchLabels:\n      app.kubernetes.io/name: api-a\n  policyTypes:\n  - Ingress\n  ingress:\n  - from:\n    - namespaceSelector:\n        matchLabels:\n          kubernetes.io/metadata.name: team-d\n      podSelector:\n        matchLabels:\n          app.kubernetes.io/name: batch-d\n    ports:\n    - protocol: TCP\n      port: 35304\n"
+    },
+    {
+      "recommendation_id": "b35955b0e064",
+      "type": "missing_allow_for_observed_dependency",
+      "title": "Add allow rule for newly observed or currently blocked dependency",
+      "severity": "high",
+      "confidence": "medium",
+      "action": "create_networkpolicy_allow",
+      "policy_namespace": "team-a",
+      "policy_name": null,
+      "rule_id": null,
+      "direction": "Ingress",
+      "rationale": "Observed traffic from pod:team-d/batch-d to pod:team-a/api-a on 35320/TCP did not match any allowed policy edge. If this dependency is legitimate, add an explicit allow policy.",
+      "evidence": {
+        "unmatched_observed_count": 1,
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 35320,
+        "protocol": "TCP",
+        "sample_edges": [
+          "pod:team-d/batch-d -> pod:team-a/api-a:35320/TCP"
+        ]
+      },
+      "proposed_change": {
+        "operation": "create_networkpolicy_allow",
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 35320,
+        "protocol": "TCP",
+        "generated_policy_name": "allow-77daea0f5052",
+        "generated_policy_namespace": "team-a"
+      },
+      "yaml_preview": "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: allow-77daea0f5052\n  namespace: team-a\n  labels:\n    app.kubernetes.io/managed-by: kube-policy-inspector\n  annotations:\n    kube-policy-inspector/generated: 'true'\n    kube-policy-inspector/recommendation-type: missing-allow\nspec:\n  podSelector:\n    matchLabels:\n      app.kubernetes.io/name: api-a\n  policyTypes:\n  - Ingress\n  ingress:\n  - from:\n    - namespaceSelector:\n        matchLabels:\n          kubernetes.io/metadata.name: team-d\n      podSelector:\n        matchLabels:\n          app.kubernetes.io/name: batch-d\n    ports:\n    - protocol: TCP\n      port: 35320\n"
+    },
+    {
+      "recommendation_id": "c99b1df5f5e9",
+      "type": "missing_allow_for_observed_dependency",
+      "title": "Add allow rule for newly observed or currently blocked dependency",
+      "severity": "high",
+      "confidence": "medium",
+      "action": "create_networkpolicy_allow",
+      "policy_namespace": "team-a",
+      "policy_name": null,
+      "rule_id": null,
+      "direction": "Ingress",
+      "rationale": "Observed traffic from pod:team-d/batch-d to pod:team-a/api-a on 38044/TCP did not match any allowed policy edge. If this dependency is legitimate, add an explicit allow policy.",
+      "evidence": {
+        "unmatched_observed_count": 1,
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 38044,
+        "protocol": "TCP",
+        "sample_edges": [
+          "pod:team-d/batch-d -> pod:team-a/api-a:38044/TCP"
+        ]
+      },
+      "proposed_change": {
+        "operation": "create_networkpolicy_allow",
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 38044,
+        "protocol": "TCP",
+        "generated_policy_name": "allow-f1ced2e8b7fa",
+        "generated_policy_namespace": "team-a"
+      },
+      "yaml_preview": "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: allow-f1ced2e8b7fa\n  namespace: team-a\n  labels:\n    app.kubernetes.io/managed-by: kube-policy-inspector\n  annotations:\n    kube-policy-inspector/generated: 'true'\n    kube-policy-inspector/recommendation-type: missing-allow\nspec:\n  podSelector:\n    matchLabels:\n      app.kubernetes.io/name: api-a\n  policyTypes:\n  - Ingress\n  ingress:\n  - from:\n    - namespaceSelector:\n        matchLabels:\n          kubernetes.io/metadata.name: team-d\n      podSelector:\n        matchLabels:\n          app.kubernetes.io/name: batch-d\n    ports:\n    - protocol: TCP\n      port: 38044\n"
+    },
+    {
+      "recommendation_id": "d75b5a44f093",
+      "type": "missing_allow_for_observed_dependency",
+      "title": "Add allow rule for newly observed or currently blocked dependency",
+      "severity": "high",
+      "confidence": "medium",
+      "action": "create_networkpolicy_allow",
+      "policy_namespace": "team-a",
+      "policy_name": null,
+      "rule_id": null,
+      "direction": "Ingress",
+      "rationale": "Observed traffic from pod:team-d/batch-d to pod:team-a/api-a on 33324/TCP did not match any allowed policy edge. If this dependency is legitimate, add an explicit allow policy.",
+      "evidence": {
+        "unmatched_observed_count": 1,
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 33324,
+        "protocol": "TCP",
+        "sample_edges": [
+          "pod:team-d/batch-d -> pod:team-a/api-a:33324/TCP"
+        ]
+      },
+      "proposed_change": {
+        "operation": "create_networkpolicy_allow",
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 33324,
+        "protocol": "TCP",
+        "generated_policy_name": "allow-8e7ef0399794",
+        "generated_policy_namespace": "team-a"
+      },
+      "yaml_preview": "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: allow-8e7ef0399794\n  namespace: team-a\n  labels:\n    app.kubernetes.io/managed-by: kube-policy-inspector\n  annotations:\n    kube-policy-inspector/generated: 'true'\n    kube-policy-inspector/recommendation-type: missing-allow\nspec:\n  podSelector:\n    matchLabels:\n      app.kubernetes.io/name: api-a\n  policyTypes:\n  - Ingress\n  ingress:\n  - from:\n    - namespaceSelector:\n        matchLabels:\n          kubernetes.io/metadata.name: team-d\n      podSelector:\n        matchLabels:\n          app.kubernetes.io/name: batch-d\n    ports:\n    - protocol: TCP\n      port: 33324\n"
+    },
+    {
+      "recommendation_id": "df9a48efd340",
+      "type": "missing_allow_for_observed_dependency",
+      "title": "Add allow rule for newly observed or currently blocked dependency",
+      "severity": "high",
+      "confidence": "medium",
+      "action": "create_networkpolicy_allow",
+      "policy_namespace": "team-a",
+      "policy_name": null,
+      "rule_id": null,
+      "direction": "Ingress",
+      "rationale": "Observed traffic from pod:team-d/batch-d to pod:team-a/api-a on 42404/TCP did not match any allowed policy edge. If this dependency is legitimate, add an explicit allow policy.",
+      "evidence": {
+        "unmatched_observed_count": 1,
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 42404,
+        "protocol": "TCP",
+        "sample_edges": [
+          "pod:team-d/batch-d -> pod:team-a/api-a:42404/TCP"
+        ]
+      },
+      "proposed_change": {
+        "operation": "create_networkpolicy_allow",
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 42404,
+        "protocol": "TCP",
+        "generated_policy_name": "allow-9e38e6425d8b",
+        "generated_policy_namespace": "team-a"
+      },
+      "yaml_preview": "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: allow-9e38e6425d8b\n  namespace: team-a\n  labels:\n    app.kubernetes.io/managed-by: kube-policy-inspector\n  annotations:\n    kube-policy-inspector/generated: 'true'\n    kube-policy-inspector/recommendation-type: missing-allow\nspec:\n  podSelector:\n    matchLabels:\n      app.kubernetes.io/name: api-a\n  policyTypes:\n  - Ingress\n  ingress:\n  - from:\n    - namespaceSelector:\n        matchLabels:\n          kubernetes.io/metadata.name: team-d\n      podSelector:\n        matchLabels:\n          app.kubernetes.io/name: batch-d\n    ports:\n    - protocol: TCP\n      port: 42404\n"
+    },
+    {
+      "recommendation_id": "f20cf349b26c",
+      "type": "missing_allow_for_observed_dependency",
+      "title": "Add allow rule for newly observed or currently blocked dependency",
+      "severity": "high",
+      "confidence": "medium",
+      "action": "create_networkpolicy_allow",
+      "policy_namespace": "team-a",
+      "policy_name": null,
+      "rule_id": null,
+      "direction": "Ingress",
+      "rationale": "Observed traffic from pod:team-d/batch-d to pod:team-a/api-a on 42440/TCP did not match any allowed policy edge. If this dependency is legitimate, add an explicit allow policy.",
+      "evidence": {
+        "unmatched_observed_count": 1,
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 42440,
+        "protocol": "TCP",
+        "sample_edges": [
+          "pod:team-d/batch-d -> pod:team-a/api-a:42440/TCP"
+        ]
+      },
+      "proposed_change": {
+        "operation": "create_networkpolicy_allow",
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 42440,
+        "protocol": "TCP",
+        "generated_policy_name": "allow-812b0c508a27",
+        "generated_policy_namespace": "team-a"
+      },
+      "yaml_preview": "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: allow-812b0c508a27\n  namespace: team-a\n  labels:\n    app.kubernetes.io/managed-by: kube-policy-inspector\n  annotations:\n    kube-policy-inspector/generated: 'true'\n    kube-policy-inspector/recommendation-type: missing-allow\nspec:\n  podSelector:\n    matchLabels:\n      app.kubernetes.io/name: api-a\n  policyTypes:\n  - Ingress\n  ingress:\n  - from:\n    - namespaceSelector:\n        matchLabels:\n          kubernetes.io/metadata.name: team-d\n      podSelector:\n        matchLabels:\n          app.kubernetes.io/name: batch-d\n    ports:\n    - protocol: TCP\n      port: 42440\n"
+    },
+    {
+      "recommendation_id": "f42e1d25e88c",
+      "type": "missing_allow_for_observed_dependency",
+      "title": "Add allow rule for newly observed or currently blocked dependency",
+      "severity": "high",
+      "confidence": "medium",
+      "action": "create_networkpolicy_allow",
+      "policy_namespace": "team-a",
+      "policy_name": null,
+      "rule_id": null,
+      "direction": "Ingress",
+      "rationale": "Observed traffic from pod:team-d/batch-d to pod:team-a/api-a on 42428/TCP did not match any allowed policy edge. If this dependency is legitimate, add an explicit allow policy.",
+      "evidence": {
+        "unmatched_observed_count": 1,
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 42428,
+        "protocol": "TCP",
+        "sample_edges": [
+          "pod:team-d/batch-d -> pod:team-a/api-a:42428/TCP"
+        ]
+      },
+      "proposed_change": {
+        "operation": "create_networkpolicy_allow",
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 42428,
+        "protocol": "TCP",
+        "generated_policy_name": "allow-8d5c44c2bcf8",
+        "generated_policy_namespace": "team-a"
+      },
+      "yaml_preview": "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: allow-8d5c44c2bcf8\n  namespace: team-a\n  labels:\n    app.kubernetes.io/managed-by: kube-policy-inspector\n  annotations:\n    kube-policy-inspector/generated: 'true'\n    kube-policy-inspector/recommendation-type: missing-allow\nspec:\n  podSelector:\n    matchLabels:\n      app.kubernetes.io/name: api-a\n  policyTypes:\n  - Ingress\n  ingress:\n  - from:\n    - namespaceSelector:\n        matchLabels:\n          kubernetes.io/metadata.name: team-d\n      podSelector:\n        matchLabels:\n          app.kubernetes.io/name: batch-d\n    ports:\n    - protocol: TCP\n      port: 42428\n"
+    },
+    {
+      "recommendation_id": "ff99fcc64796",
+      "type": "missing_allow_for_observed_dependency",
+      "title": "Add allow rule for newly observed or currently blocked dependency",
+      "severity": "high",
+      "confidence": "medium",
+      "action": "create_networkpolicy_allow",
+      "policy_namespace": "team-a",
+      "policy_name": null,
+      "rule_id": null,
+      "direction": "Ingress",
+      "rationale": "Observed traffic from pod:team-d/batch-d to pod:team-a/api-a on 33294/TCP did not match any allowed policy edge. If this dependency is legitimate, add an explicit allow policy.",
+      "evidence": {
+        "unmatched_observed_count": 1,
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 33294,
+        "protocol": "TCP",
+        "sample_edges": [
+          "pod:team-d/batch-d -> pod:team-a/api-a:33294/TCP"
+        ]
+      },
+      "proposed_change": {
+        "operation": "create_networkpolicy_allow",
+        "src": "pod:team-d/batch-d",
+        "dst": "pod:team-a/api-a",
+        "port": 33294,
+        "protocol": "TCP",
+        "generated_policy_name": "allow-6a145423fd12",
+        "generated_policy_namespace": "team-a"
+      },
+      "yaml_preview": "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: allow-6a145423fd12\n  namespace: team-a\n  labels:\n    app.kubernetes.io/managed-by: kube-policy-inspector\n  annotations:\n    kube-policy-inspector/generated: 'true'\n    kube-policy-inspector/recommendation-type: missing-allow\nspec:\n  podSelector:\n    matchLabels:\n      app.kubernetes.io/name: api-a\n  policyTypes:\n  - Ingress\n  ingress:\n  - from:\n    - namespaceSelector:\n        matchLabels:\n          kubernetes.io/metadata.name: team-d\n      podSelector:\n        matchLabels:\n          app.kubernetes.io/name: batch-d\n    ports:\n    - protocol: TCP\n      port: 33294\n"
+    }
+  ]
+}

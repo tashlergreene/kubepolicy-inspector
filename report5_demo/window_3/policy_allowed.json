@@ -1,0 +1,2033 @@
+{
+  "schema_version": "policy_allowed_graph.v2",
+  "edges": [
+    {
+      "src": "pod:team-a/client-a-9b46df998-k5j45",
+      "dst": "pod:team-a/api-a-7869666f45-xdjsz",
+      "protocol": "TCP",
+      "dst_port": 8080,
+      "rule_ids": [
+        "team-a/allow-api-ingress:ingress:0",
+        "team-a/allow-client-egress:egress:0"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-api-ingress:ingress:0",
+          "source_rule_key": "team-a/allow-api-ingress:ingress:0",
+          "source_rule_index": 0,
+          "direction": "Ingress",
+          "policy_name": "allow-api-ingress",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Ingress"
+          ],
+          "peer_scope_type": "fixed_namespace_pod_selector",
+          "peer_resolved_count": 1,
+          "peer_has_fixed_namespace": true,
+          "peer_has_namespace_selector": false,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": false,
+          "is_broad_peer_scope": false,
+          "peer_broad_reasons": [],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": false,
+          "port_broad_reasons": []
+        },
+        {
+          "rule_id": "team-a/allow-client-egress:egress:0",
+          "source_rule_key": "team-a/allow-client-egress:egress:0",
+          "source_rule_index": 0,
+          "direction": "Egress",
+          "policy_name": "allow-client-egress",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "fixed_namespace_pod_selector",
+          "peer_resolved_count": 1,
+          "peer_has_fixed_namespace": true,
+          "peer_has_namespace_selector": false,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": false,
+          "is_broad_peer_scope": false,
+          "peer_broad_reasons": [],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": false,
+          "port_broad_reasons": []
+        }
+      ]
+    },
+    {
+      "src": "pod:team-b/monitor-b-89bbd5b44-lszhd",
+      "dst": "pod:team-a/api-a-7869666f45-xdjsz",
+      "protocol": "TCP",
+      "dst_port": 8080,
+      "rule_ids": [
+        "team-a/allow-api-ingress:ingress:1"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-api-ingress:ingress:1",
+          "source_rule_key": "team-a/allow-api-ingress:ingress:1",
+          "source_rule_index": 1,
+          "direction": "Ingress",
+          "policy_name": "allow-api-ingress",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Ingress"
+          ],
+          "peer_scope_type": "namespace_selector_pod_selector",
+          "peer_resolved_count": 1,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": true,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": false,
+          "is_broad_peer_scope": false,
+          "peer_broad_reasons": [],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": false,
+          "port_broad_reasons": []
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/client-a-9b46df998-k5j45",
+      "dst": "pod:kube-system/coredns-695cbbfcb9-nhqpp",
+      "protocol": "UDP",
+      "dst_port": 53,
+      "rule_ids": [
+        "team-a/allow-client-egress:egress:1"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-client-egress:egress:1",
+          "source_rule_key": "team-a/allow-client-egress:egress:1",
+          "source_rule_index": 1,
+          "direction": "Egress",
+          "policy_name": "allow-client-egress",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "namespace_selector_all_pods",
+          "peer_resolved_count": 7,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": true,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "namespace_selector_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": true,
+          "port_broad_reasons": [
+            "multiple_protocols"
+          ]
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/client-a-9b46df998-k5j45",
+      "dst": "pod:kube-system/coredns-695cbbfcb9-nhqpp",
+      "protocol": "TCP",
+      "dst_port": 53,
+      "rule_ids": [
+        "team-a/allow-client-egress:egress:1"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-client-egress:egress:1",
+          "source_rule_key": "team-a/allow-client-egress:egress:1",
+          "source_rule_index": 1,
+          "direction": "Egress",
+          "policy_name": "allow-client-egress",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "namespace_selector_all_pods",
+          "peer_resolved_count": 7,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": true,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "namespace_selector_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": true,
+          "port_broad_reasons": [
+            "multiple_protocols"
+          ]
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/client-a-9b46df998-k5j45",
+      "dst": "pod:kube-system/helm-install-traefik-crd-msq7n",
+      "protocol": "UDP",
+      "dst_port": 53,
+      "rule_ids": [
+        "team-a/allow-client-egress:egress:1"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-client-egress:egress:1",
+          "source_rule_key": "team-a/allow-client-egress:egress:1",
+          "source_rule_index": 1,
+          "direction": "Egress",
+          "policy_name": "allow-client-egress",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "namespace_selector_all_pods",
+          "peer_resolved_count": 7,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": true,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "namespace_selector_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": true,
+          "port_broad_reasons": [
+            "multiple_protocols"
+          ]
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/client-a-9b46df998-k5j45",
+      "dst": "pod:kube-system/helm-install-traefik-crd-msq7n",
+      "protocol": "TCP",
+      "dst_port": 53,
+      "rule_ids": [
+        "team-a/allow-client-egress:egress:1"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-client-egress:egress:1",
+          "source_rule_key": "team-a/allow-client-egress:egress:1",
+          "source_rule_index": 1,
+          "direction": "Egress",
+          "policy_name": "allow-client-egress",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "namespace_selector_all_pods",
+          "peer_resolved_count": 7,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": true,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "namespace_selector_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": true,
+          "port_broad_reasons": [
+            "multiple_protocols"
+          ]
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/client-a-9b46df998-k5j45",
+      "dst": "pod:kube-system/helm-install-traefik-spc7t",
+      "protocol": "UDP",
+      "dst_port": 53,
+      "rule_ids": [
+        "team-a/allow-client-egress:egress:1"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-client-egress:egress:1",
+          "source_rule_key": "team-a/allow-client-egress:egress:1",
+          "source_rule_index": 1,
+          "direction": "Egress",
+          "policy_name": "allow-client-egress",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "namespace_selector_all_pods",
+          "peer_resolved_count": 7,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": true,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "namespace_selector_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": true,
+          "port_broad_reasons": [
+            "multiple_protocols"
+          ]
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/client-a-9b46df998-k5j45",
+      "dst": "pod:kube-system/helm-install-traefik-spc7t",
+      "protocol": "TCP",
+      "dst_port": 53,
+      "rule_ids": [
+        "team-a/allow-client-egress:egress:1"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-client-egress:egress:1",
+          "source_rule_key": "team-a/allow-client-egress:egress:1",
+          "source_rule_index": 1,
+          "direction": "Egress",
+          "policy_name": "allow-client-egress",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "namespace_selector_all_pods",
+          "peer_resolved_count": 7,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": true,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "namespace_selector_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": true,
+          "port_broad_reasons": [
+            "multiple_protocols"
+          ]
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/client-a-9b46df998-k5j45",
+      "dst": "pod:kube-system/local-path-provisioner-546dfc6456-27xft",
+      "protocol": "UDP",
+      "dst_port": 53,
+      "rule_ids": [
+        "team-a/allow-client-egress:egress:1"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-client-egress:egress:1",
+          "source_rule_key": "team-a/allow-client-egress:egress:1",
+          "source_rule_index": 1,
+          "direction": "Egress",
+          "policy_name": "allow-client-egress",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "namespace_selector_all_pods",
+          "peer_resolved_count": 7,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": true,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "namespace_selector_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": true,
+          "port_broad_reasons": [
+            "multiple_protocols"
+          ]
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/client-a-9b46df998-k5j45",
+      "dst": "pod:kube-system/local-path-provisioner-546dfc6456-27xft",
+      "protocol": "TCP",
+      "dst_port": 53,
+      "rule_ids": [
+        "team-a/allow-client-egress:egress:1"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-client-egress:egress:1",
+          "source_rule_key": "team-a/allow-client-egress:egress:1",
+          "source_rule_index": 1,
+          "direction": "Egress",
+          "policy_name": "allow-client-egress",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "namespace_selector_all_pods",
+          "peer_resolved_count": 7,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": true,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "namespace_selector_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": true,
+          "port_broad_reasons": [
+            "multiple_protocols"
+          ]
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/client-a-9b46df998-k5j45",
+      "dst": "pod:kube-system/metrics-server-c8774f4f4-wzpcx",
+      "protocol": "UDP",
+      "dst_port": 53,
+      "rule_ids": [
+        "team-a/allow-client-egress:egress:1"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-client-egress:egress:1",
+          "source_rule_key": "team-a/allow-client-egress:egress:1",
+          "source_rule_index": 1,
+          "direction": "Egress",
+          "policy_name": "allow-client-egress",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "namespace_selector_all_pods",
+          "peer_resolved_count": 7,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": true,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "namespace_selector_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": true,
+          "port_broad_reasons": [
+            "multiple_protocols"
+          ]
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/client-a-9b46df998-k5j45",
+      "dst": "pod:kube-system/metrics-server-c8774f4f4-wzpcx",
+      "protocol": "TCP",
+      "dst_port": 53,
+      "rule_ids": [
+        "team-a/allow-client-egress:egress:1"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-client-egress:egress:1",
+          "source_rule_key": "team-a/allow-client-egress:egress:1",
+          "source_rule_index": 1,
+          "direction": "Egress",
+          "policy_name": "allow-client-egress",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "namespace_selector_all_pods",
+          "peer_resolved_count": 7,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": true,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "namespace_selector_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": true,
+          "port_broad_reasons": [
+            "multiple_protocols"
+          ]
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/client-a-9b46df998-k5j45",
+      "dst": "pod:kube-system/svclb-traefik-1742bec9-7gmcw",
+      "protocol": "UDP",
+      "dst_port": 53,
+      "rule_ids": [
+        "team-a/allow-client-egress:egress:1"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-client-egress:egress:1",
+          "source_rule_key": "team-a/allow-client-egress:egress:1",
+          "source_rule_index": 1,
+          "direction": "Egress",
+          "policy_name": "allow-client-egress",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "namespace_selector_all_pods",
+          "peer_resolved_count": 7,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": true,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "namespace_selector_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": true,
+          "port_broad_reasons": [
+            "multiple_protocols"
+          ]
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/client-a-9b46df998-k5j45",
+      "dst": "pod:kube-system/svclb-traefik-1742bec9-7gmcw",
+      "protocol": "TCP",
+      "dst_port": 53,
+      "rule_ids": [
+        "team-a/allow-client-egress:egress:1"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-client-egress:egress:1",
+          "source_rule_key": "team-a/allow-client-egress:egress:1",
+          "source_rule_index": 1,
+          "direction": "Egress",
+          "policy_name": "allow-client-egress",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "namespace_selector_all_pods",
+          "peer_resolved_count": 7,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": true,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "namespace_selector_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": true,
+          "port_broad_reasons": [
+            "multiple_protocols"
+          ]
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/client-a-9b46df998-k5j45",
+      "dst": "pod:kube-system/traefik-55db578d67-qqh5l",
+      "protocol": "UDP",
+      "dst_port": 53,
+      "rule_ids": [
+        "team-a/allow-client-egress:egress:1"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-client-egress:egress:1",
+          "source_rule_key": "team-a/allow-client-egress:egress:1",
+          "source_rule_index": 1,
+          "direction": "Egress",
+          "policy_name": "allow-client-egress",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "namespace_selector_all_pods",
+          "peer_resolved_count": 7,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": true,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "namespace_selector_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": true,
+          "port_broad_reasons": [
+            "multiple_protocols"
+          ]
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/client-a-9b46df998-k5j45",
+      "dst": "pod:kube-system/traefik-55db578d67-qqh5l",
+      "protocol": "TCP",
+      "dst_port": 53,
+      "rule_ids": [
+        "team-a/allow-client-egress:egress:1"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-client-egress:egress:1",
+          "source_rule_key": "team-a/allow-client-egress:egress:1",
+          "source_rule_index": 1,
+          "direction": "Egress",
+          "policy_name": "allow-client-egress",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "namespace_selector_all_pods",
+          "peer_resolved_count": 7,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": true,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "namespace_selector_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": true,
+          "port_broad_reasons": [
+            "multiple_protocols"
+          ]
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-xdjsz",
+      "dst": "pod:kube-system/coredns-695cbbfcb9-nhqpp",
+      "protocol": "TCP",
+      "dst_port": 6443,
+      "rule_ids": [
+        "team-a/allow-api-egress-for-normalizer:egress:0"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-api-egress-for-normalizer:egress:0",
+          "source_rule_key": "team-a/allow-api-egress-for-normalizer:egress:0",
+          "source_rule_index": 0,
+          "direction": "Egress",
+          "policy_name": "allow-api-egress-for-normalizer",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "all_namespaces_all_pods",
+          "peer_resolved_count": 11,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": false,
+          "peer_namespace_selector_is_all": true,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "all_namespaces_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": false,
+          "port_broad_reasons": []
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-xdjsz",
+      "dst": "pod:kube-system/helm-install-traefik-crd-msq7n",
+      "protocol": "TCP",
+      "dst_port": 6443,
+      "rule_ids": [
+        "team-a/allow-api-egress-for-normalizer:egress:0"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-api-egress-for-normalizer:egress:0",
+          "source_rule_key": "team-a/allow-api-egress-for-normalizer:egress:0",
+          "source_rule_index": 0,
+          "direction": "Egress",
+          "policy_name": "allow-api-egress-for-normalizer",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "all_namespaces_all_pods",
+          "peer_resolved_count": 11,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": false,
+          "peer_namespace_selector_is_all": true,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "all_namespaces_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": false,
+          "port_broad_reasons": []
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-xdjsz",
+      "dst": "pod:kube-system/helm-install-traefik-spc7t",
+      "protocol": "TCP",
+      "dst_port": 6443,
+      "rule_ids": [
+        "team-a/allow-api-egress-for-normalizer:egress:0"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-api-egress-for-normalizer:egress:0",
+          "source_rule_key": "team-a/allow-api-egress-for-normalizer:egress:0",
+          "source_rule_index": 0,
+          "direction": "Egress",
+          "policy_name": "allow-api-egress-for-normalizer",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "all_namespaces_all_pods",
+          "peer_resolved_count": 11,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": false,
+          "peer_namespace_selector_is_all": true,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "all_namespaces_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": false,
+          "port_broad_reasons": []
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-xdjsz",
+      "dst": "pod:kube-system/local-path-provisioner-546dfc6456-27xft",
+      "protocol": "TCP",
+      "dst_port": 6443,
+      "rule_ids": [
+        "team-a/allow-api-egress-for-normalizer:egress:0"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-api-egress-for-normalizer:egress:0",
+          "source_rule_key": "team-a/allow-api-egress-for-normalizer:egress:0",
+          "source_rule_index": 0,
+          "direction": "Egress",
+          "policy_name": "allow-api-egress-for-normalizer",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "all_namespaces_all_pods",
+          "peer_resolved_count": 11,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": false,
+          "peer_namespace_selector_is_all": true,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "all_namespaces_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": false,
+          "port_broad_reasons": []
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-xdjsz",
+      "dst": "pod:kube-system/metrics-server-c8774f4f4-wzpcx",
+      "protocol": "TCP",
+      "dst_port": 6443,
+      "rule_ids": [
+        "team-a/allow-api-egress-for-normalizer:egress:0"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-api-egress-for-normalizer:egress:0",
+          "source_rule_key": "team-a/allow-api-egress-for-normalizer:egress:0",
+          "source_rule_index": 0,
+          "direction": "Egress",
+          "policy_name": "allow-api-egress-for-normalizer",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "all_namespaces_all_pods",
+          "peer_resolved_count": 11,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": false,
+          "peer_namespace_selector_is_all": true,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "all_namespaces_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": false,
+          "port_broad_reasons": []
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-xdjsz",
+      "dst": "pod:kube-system/svclb-traefik-1742bec9-7gmcw",
+      "protocol": "TCP",
+      "dst_port": 6443,
+      "rule_ids": [
+        "team-a/allow-api-egress-for-normalizer:egress:0"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-api-egress-for-normalizer:egress:0",
+          "source_rule_key": "team-a/allow-api-egress-for-normalizer:egress:0",
+          "source_rule_index": 0,
+          "direction": "Egress",
+          "policy_name": "allow-api-egress-for-normalizer",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "all_namespaces_all_pods",
+          "peer_resolved_count": 11,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": false,
+          "peer_namespace_selector_is_all": true,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "all_namespaces_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": false,
+          "port_broad_reasons": []
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-xdjsz",
+      "dst": "pod:kube-system/traefik-55db578d67-qqh5l",
+      "protocol": "TCP",
+      "dst_port": 6443,
+      "rule_ids": [
+        "team-a/allow-api-egress-for-normalizer:egress:0"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-api-egress-for-normalizer:egress:0",
+          "source_rule_key": "team-a/allow-api-egress-for-normalizer:egress:0",
+          "source_rule_index": 0,
+          "direction": "Egress",
+          "policy_name": "allow-api-egress-for-normalizer",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "all_namespaces_all_pods",
+          "peer_resolved_count": 11,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": false,
+          "peer_namespace_selector_is_all": true,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "all_namespaces_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": false,
+          "port_broad_reasons": []
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-xdjsz",
+      "dst": "pod:team-a/api-a-7869666f45-xdjsz",
+      "protocol": "TCP",
+      "dst_port": 6443,
+      "rule_ids": [
+        "team-a/allow-api-egress-for-normalizer:egress:0"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-api-egress-for-normalizer:egress:0",
+          "source_rule_key": "team-a/allow-api-egress-for-normalizer:egress:0",
+          "source_rule_index": 0,
+          "direction": "Egress",
+          "policy_name": "allow-api-egress-for-normalizer",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "all_namespaces_all_pods",
+          "peer_resolved_count": 11,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": false,
+          "peer_namespace_selector_is_all": true,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "all_namespaces_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": false,
+          "port_broad_reasons": []
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-xdjsz",
+      "dst": "pod:team-a/client-a-9b46df998-k5j45",
+      "protocol": "TCP",
+      "dst_port": 6443,
+      "rule_ids": [
+        "team-a/allow-api-egress-for-normalizer:egress:0"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-api-egress-for-normalizer:egress:0",
+          "source_rule_key": "team-a/allow-api-egress-for-normalizer:egress:0",
+          "source_rule_index": 0,
+          "direction": "Egress",
+          "policy_name": "allow-api-egress-for-normalizer",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "all_namespaces_all_pods",
+          "peer_resolved_count": 11,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": false,
+          "peer_namespace_selector_is_all": true,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "all_namespaces_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": false,
+          "port_broad_reasons": []
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-xdjsz",
+      "dst": "pod:team-b/monitor-b-89bbd5b44-lszhd",
+      "protocol": "TCP",
+      "dst_port": 6443,
+      "rule_ids": [
+        "team-a/allow-api-egress-for-normalizer:egress:0"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-api-egress-for-normalizer:egress:0",
+          "source_rule_key": "team-a/allow-api-egress-for-normalizer:egress:0",
+          "source_rule_index": 0,
+          "direction": "Egress",
+          "policy_name": "allow-api-egress-for-normalizer",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "all_namespaces_all_pods",
+          "peer_resolved_count": 11,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": false,
+          "peer_namespace_selector_is_all": true,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "all_namespaces_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": false,
+          "port_broad_reasons": []
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-xdjsz",
+      "dst": "pod:team-c/outsider-c-58c8876c68-g2kvj",
+      "protocol": "TCP",
+      "dst_port": 6443,
+      "rule_ids": [
+        "team-a/allow-api-egress-for-normalizer:egress:0"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-api-egress-for-normalizer:egress:0",
+          "source_rule_key": "team-a/allow-api-egress-for-normalizer:egress:0",
+          "source_rule_index": 0,
+          "direction": "Egress",
+          "policy_name": "allow-api-egress-for-normalizer",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "all_namespaces_all_pods",
+          "peer_resolved_count": 11,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": false,
+          "peer_namespace_selector_is_all": true,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "all_namespaces_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": false,
+          "port_broad_reasons": []
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-xdjsz",
+      "dst": "pod:kube-system/coredns-695cbbfcb9-nhqpp",
+      "protocol": "UDP",
+      "dst_port": 53,
+      "rule_ids": [
+        "team-a/allow-api-egress-for-normalizer:egress:1"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-api-egress-for-normalizer:egress:1",
+          "source_rule_key": "team-a/allow-api-egress-for-normalizer:egress:1",
+          "source_rule_index": 1,
+          "direction": "Egress",
+          "policy_name": "allow-api-egress-for-normalizer",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "namespace_selector_all_pods",
+          "peer_resolved_count": 7,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": true,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "namespace_selector_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": true,
+          "port_broad_reasons": [
+            "multiple_protocols"
+          ]
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-xdjsz",
+      "dst": "pod:kube-system/coredns-695cbbfcb9-nhqpp",
+      "protocol": "TCP",
+      "dst_port": 53,
+      "rule_ids": [
+        "team-a/allow-api-egress-for-normalizer:egress:1"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-api-egress-for-normalizer:egress:1",
+          "source_rule_key": "team-a/allow-api-egress-for-normalizer:egress:1",
+          "source_rule_index": 1,
+          "direction": "Egress",
+          "policy_name": "allow-api-egress-for-normalizer",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "namespace_selector_all_pods",
+          "peer_resolved_count": 7,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": true,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "namespace_selector_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": true,
+          "port_broad_reasons": [
+            "multiple_protocols"
+          ]
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-xdjsz",
+      "dst": "pod:kube-system/helm-install-traefik-crd-msq7n",
+      "protocol": "UDP",
+      "dst_port": 53,
+      "rule_ids": [
+        "team-a/allow-api-egress-for-normalizer:egress:1"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-api-egress-for-normalizer:egress:1",
+          "source_rule_key": "team-a/allow-api-egress-for-normalizer:egress:1",
+          "source_rule_index": 1,
+          "direction": "Egress",
+          "policy_name": "allow-api-egress-for-normalizer",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "namespace_selector_all_pods",
+          "peer_resolved_count": 7,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": true,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "namespace_selector_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": true,
+          "port_broad_reasons": [
+            "multiple_protocols"
+          ]
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-xdjsz",
+      "dst": "pod:kube-system/helm-install-traefik-crd-msq7n",
+      "protocol": "TCP",
+      "dst_port": 53,
+      "rule_ids": [
+        "team-a/allow-api-egress-for-normalizer:egress:1"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-api-egress-for-normalizer:egress:1",
+          "source_rule_key": "team-a/allow-api-egress-for-normalizer:egress:1",
+          "source_rule_index": 1,
+          "direction": "Egress",
+          "policy_name": "allow-api-egress-for-normalizer",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "namespace_selector_all_pods",
+          "peer_resolved_count": 7,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": true,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "namespace_selector_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": true,
+          "port_broad_reasons": [
+            "multiple_protocols"
+          ]
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-xdjsz",
+      "dst": "pod:kube-system/helm-install-traefik-spc7t",
+      "protocol": "UDP",
+      "dst_port": 53,
+      "rule_ids": [
+        "team-a/allow-api-egress-for-normalizer:egress:1"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-api-egress-for-normalizer:egress:1",
+          "source_rule_key": "team-a/allow-api-egress-for-normalizer:egress:1",
+          "source_rule_index": 1,
+          "direction": "Egress",
+          "policy_name": "allow-api-egress-for-normalizer",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "namespace_selector_all_pods",
+          "peer_resolved_count": 7,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": true,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "namespace_selector_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": true,
+          "port_broad_reasons": [
+            "multiple_protocols"
+          ]
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-xdjsz",
+      "dst": "pod:kube-system/helm-install-traefik-spc7t",
+      "protocol": "TCP",
+      "dst_port": 53,
+      "rule_ids": [
+        "team-a/allow-api-egress-for-normalizer:egress:1"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-api-egress-for-normalizer:egress:1",
+          "source_rule_key": "team-a/allow-api-egress-for-normalizer:egress:1",
+          "source_rule_index": 1,
+          "direction": "Egress",
+          "policy_name": "allow-api-egress-for-normalizer",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "namespace_selector_all_pods",
+          "peer_resolved_count": 7,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": true,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "namespace_selector_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": true,
+          "port_broad_reasons": [
+            "multiple_protocols"
+          ]
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-xdjsz",
+      "dst": "pod:kube-system/local-path-provisioner-546dfc6456-27xft",
+      "protocol": "UDP",
+      "dst_port": 53,
+      "rule_ids": [
+        "team-a/allow-api-egress-for-normalizer:egress:1"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-api-egress-for-normalizer:egress:1",
+          "source_rule_key": "team-a/allow-api-egress-for-normalizer:egress:1",
+          "source_rule_index": 1,
+          "direction": "Egress",
+          "policy_name": "allow-api-egress-for-normalizer",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "namespace_selector_all_pods",
+          "peer_resolved_count": 7,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": true,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "namespace_selector_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": true,
+          "port_broad_reasons": [
+            "multiple_protocols"
+          ]
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-xdjsz",
+      "dst": "pod:kube-system/local-path-provisioner-546dfc6456-27xft",
+      "protocol": "TCP",
+      "dst_port": 53,
+      "rule_ids": [
+        "team-a/allow-api-egress-for-normalizer:egress:1"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-api-egress-for-normalizer:egress:1",
+          "source_rule_key": "team-a/allow-api-egress-for-normalizer:egress:1",
+          "source_rule_index": 1,
+          "direction": "Egress",
+          "policy_name": "allow-api-egress-for-normalizer",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "namespace_selector_all_pods",
+          "peer_resolved_count": 7,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": true,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "namespace_selector_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": true,
+          "port_broad_reasons": [
+            "multiple_protocols"
+          ]
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-xdjsz",
+      "dst": "pod:kube-system/metrics-server-c8774f4f4-wzpcx",
+      "protocol": "UDP",
+      "dst_port": 53,
+      "rule_ids": [
+        "team-a/allow-api-egress-for-normalizer:egress:1"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-api-egress-for-normalizer:egress:1",
+          "source_rule_key": "team-a/allow-api-egress-for-normalizer:egress:1",
+          "source_rule_index": 1,
+          "direction": "Egress",
+          "policy_name": "allow-api-egress-for-normalizer",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "namespace_selector_all_pods",
+          "peer_resolved_count": 7,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": true,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "namespace_selector_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": true,
+          "port_broad_reasons": [
+            "multiple_protocols"
+          ]
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-xdjsz",
+      "dst": "pod:kube-system/metrics-server-c8774f4f4-wzpcx",
+      "protocol": "TCP",
+      "dst_port": 53,
+      "rule_ids": [
+        "team-a/allow-api-egress-for-normalizer:egress:1"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-api-egress-for-normalizer:egress:1",
+          "source_rule_key": "team-a/allow-api-egress-for-normalizer:egress:1",
+          "source_rule_index": 1,
+          "direction": "Egress",
+          "policy_name": "allow-api-egress-for-normalizer",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "namespace_selector_all_pods",
+          "peer_resolved_count": 7,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": true,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "namespace_selector_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": true,
+          "port_broad_reasons": [
+            "multiple_protocols"
+          ]
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-xdjsz",
+      "dst": "pod:kube-system/svclb-traefik-1742bec9-7gmcw",
+      "protocol": "UDP",
+      "dst_port": 53,
+      "rule_ids": [
+        "team-a/allow-api-egress-for-normalizer:egress:1"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-api-egress-for-normalizer:egress:1",
+          "source_rule_key": "team-a/allow-api-egress-for-normalizer:egress:1",
+          "source_rule_index": 1,
+          "direction": "Egress",
+          "policy_name": "allow-api-egress-for-normalizer",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "namespace_selector_all_pods",
+          "peer_resolved_count": 7,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": true,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "namespace_selector_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": true,
+          "port_broad_reasons": [
+            "multiple_protocols"
+          ]
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-xdjsz",
+      "dst": "pod:kube-system/svclb-traefik-1742bec9-7gmcw",
+      "protocol": "TCP",
+      "dst_port": 53,
+      "rule_ids": [
+        "team-a/allow-api-egress-for-normalizer:egress:1"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-api-egress-for-normalizer:egress:1",
+          "source_rule_key": "team-a/allow-api-egress-for-normalizer:egress:1",
+          "source_rule_index": 1,
+          "direction": "Egress",
+          "policy_name": "allow-api-egress-for-normalizer",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "namespace_selector_all_pods",
+          "peer_resolved_count": 7,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": true,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "namespace_selector_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": true,
+          "port_broad_reasons": [
+            "multiple_protocols"
+          ]
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-xdjsz",
+      "dst": "pod:kube-system/traefik-55db578d67-qqh5l",
+      "protocol": "UDP",
+      "dst_port": 53,
+      "rule_ids": [
+        "team-a/allow-api-egress-for-normalizer:egress:1"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-api-egress-for-normalizer:egress:1",
+          "source_rule_key": "team-a/allow-api-egress-for-normalizer:egress:1",
+          "source_rule_index": 1,
+          "direction": "Egress",
+          "policy_name": "allow-api-egress-for-normalizer",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "namespace_selector_all_pods",
+          "peer_resolved_count": 7,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": true,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "namespace_selector_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": true,
+          "port_broad_reasons": [
+            "multiple_protocols"
+          ]
+        }
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-xdjsz",
+      "dst": "pod:kube-system/traefik-55db578d67-qqh5l",
+      "protocol": "TCP",
+      "dst_port": 53,
+      "rule_ids": [
+        "team-a/allow-api-egress-for-normalizer:egress:1"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-api-egress-for-normalizer:egress:1",
+          "source_rule_key": "team-a/allow-api-egress-for-normalizer:egress:1",
+          "source_rule_index": 1,
+          "direction": "Egress",
+          "policy_name": "allow-api-egress-for-normalizer",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Egress"
+          ],
+          "peer_scope_type": "namespace_selector_all_pods",
+          "peer_resolved_count": 7,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": true,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "namespace_selector_all_pods",
+            "resolves_to_many_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": true,
+          "port_broad_reasons": [
+            "multiple_protocols"
+          ]
+        }
+      ]
+    }
+  ],
+  "policy_inventory": [
+    {
+      "policy_namespace": "team-a",
+      "policy_name": "default-deny-team-a",
+      "policy_uid": null,
+      "policy_kind": "NetworkPolicy",
+      "api_version": "networking.k8s.io/v1",
+      "pod_selector": {},
+      "policy_types": [
+        "Ingress",
+        "Egress"
+      ],
+      "original_doc": {
+        "apiVersion": "networking.k8s.io/v1",
+        "kind": "NetworkPolicy",
+        "metadata": {
+          "name": "default-deny-team-a",
+          "namespace": "team-a"
+        },
+        "spec": {
+          "podSelector": {},
+          "policyTypes": [
+            "Ingress",
+            "Egress"
+          ]
+        }
+      },
+      "ingress_rules": [],
+      "egress_rules": []
+    },
+    {
+      "policy_namespace": "team-a",
+      "policy_name": "allow-api-ingress",
+      "policy_uid": null,
+      "policy_kind": "NetworkPolicy",
+      "api_version": "networking.k8s.io/v1",
+      "pod_selector": {
+        "matchLabels": {
+          "role": "api"
+        }
+      },
+      "policy_types": [
+        "Ingress"
+      ],
+      "original_doc": {
+        "apiVersion": "networking.k8s.io/v1",
+        "kind": "NetworkPolicy",
+        "metadata": {
+          "name": "allow-api-ingress",
+          "namespace": "team-a"
+        },
+        "spec": {
+          "podSelector": {
+            "matchLabels": {
+              "role": "api"
+            }
+          },
+          "policyTypes": [
+            "Ingress"
+          ],
+          "ingress": [
+            {
+              "from": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "role": "client"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "protocol": "TCP",
+                  "port": 8080
+                }
+              ]
+            },
+            {
+              "from": [
+                {
+                  "namespaceSelector": {
+                    "matchLabels": {
+                      "access-group": "shared"
+                    }
+                  },
+                  "podSelector": {
+                    "matchLabels": {
+                      "role": "monitor"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "protocol": "TCP",
+                  "port": 8080
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "ingress_rules": [
+        {
+          "source_rule_key": "team-a/allow-api-ingress:ingress:0",
+          "rule_id": "team-a/allow-api-ingress:ingress:0",
+          "direction": "Ingress",
+          "source_rule_index": 0,
+          "raw_rule": {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "role": "client"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "protocol": "TCP",
+                "port": 8080
+              }
+            ]
+          }
+        },
+        {
+          "source_rule_key": "team-a/allow-api-ingress:ingress:1",
+          "rule_id": "team-a/allow-api-ingress:ingress:1",
+          "direction": "Ingress",
+          "source_rule_index": 1,
+          "raw_rule": {
+            "from": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "access-group": "shared"
+                  }
+                },
+                "podSelector": {
+                  "matchLabels": {
+                    "role": "monitor"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "protocol": "TCP",
+                "port": 8080
+              }
+            ]
+          }
+        }
+      ],
+      "egress_rules": []
+    },
+    {
+      "policy_namespace": "team-a",
+      "policy_name": "allow-client-egress",
+      "policy_uid": null,
+      "policy_kind": "NetworkPolicy",
+      "api_version": "networking.k8s.io/v1",
+      "pod_selector": {
+        "matchLabels": {
+          "role": "client"
+        }
+      },
+      "policy_types": [
+        "Egress"
+      ],
+      "original_doc": {
+        "apiVersion": "networking.k8s.io/v1",
+        "kind": "NetworkPolicy",
+        "metadata": {
+          "name": "allow-client-egress",
+          "namespace": "team-a"
+        },
+        "spec": {
+          "podSelector": {
+            "matchLabels": {
+              "role": "client"
+            }
+          },
+          "policyTypes": [
+            "Egress"
+          ],
+          "egress": [
+            {
+              "to": [
+                {
+                  "podSelector": {
+                    "matchLabels": {
+                      "role": "api"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "protocol": "TCP",
+                  "port": 8080
+                }
+              ]
+            },
+            {
+              "to": [
+                {
+                  "namespaceSelector": {
+                    "matchLabels": {
+                      "kubernetes.io/metadata.name": "kube-system"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "protocol": "UDP",
+                  "port": 53
+                },
+                {
+                  "protocol": "TCP",
+                  "port": 53
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "ingress_rules": [],
+      "egress_rules": [
+        {
+          "source_rule_key": "team-a/allow-client-egress:egress:0",
+          "rule_id": "team-a/allow-client-egress:egress:0",
+          "direction": "Egress",
+          "source_rule_index": 0,
+          "raw_rule": {
+            "to": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "role": "api"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "protocol": "TCP",
+                "port": 8080
+              }
+            ]
+          }
+        },
+        {
+          "source_rule_key": "team-a/allow-client-egress:egress:1",
+          "rule_id": "team-a/allow-client-egress:egress:1",
+          "direction": "Egress",
+          "source_rule_index": 1,
+          "raw_rule": {
+            "to": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "kubernetes.io/metadata.name": "kube-system"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "protocol": "UDP",
+                "port": 53
+              },
+              {
+                "protocol": "TCP",
+                "port": 53
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "policy_namespace": "team-a",
+      "policy_name": "allow-api-egress-for-normalizer",
+      "policy_uid": null,
+      "policy_kind": "NetworkPolicy",
+      "api_version": "networking.k8s.io/v1",
+      "pod_selector": {
+        "matchLabels": {
+          "app": "api-a"
+        }
+      },
+      "policy_types": [
+        "Egress"
+      ],
+      "original_doc": {
+        "apiVersion": "networking.k8s.io/v1",
+        "kind": "NetworkPolicy",
+        "metadata": {
+          "name": "allow-api-egress-for-normalizer",
+          "namespace": "team-a"
+        },
+        "spec": {
+          "podSelector": {
+            "matchLabels": {
+              "app": "api-a"
+            }
+          },
+          "policyTypes": [
+            "Egress"
+          ],
+          "egress": [
+            {
+              "to": [],
+              "ports": [
+                {
+                  "protocol": "TCP",
+                  "port": 6443
+                }
+              ]
+            },
+            {
+              "to": [
+                {
+                  "namespaceSelector": {
+                    "matchLabels": {
+                      "kubernetes.io/metadata.name": "kube-system"
+                    }
+                  }
+                }
+              ],
+              "ports": [
+                {
+                  "protocol": "UDP",
+                  "port": 53
+                },
+                {
+                  "protocol": "TCP",
+                  "port": 53
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "ingress_rules": [],
+      "egress_rules": [
+        {
+          "source_rule_key": "team-a/allow-api-egress-for-normalizer:egress:0",
+          "rule_id": "team-a/allow-api-egress-for-normalizer:egress:0",
+          "direction": "Egress",
+          "source_rule_index": 0,
+          "raw_rule": {
+            "to": [],
+            "ports": [
+              {
+                "protocol": "TCP",
+                "port": 6443
+              }
+            ]
+          }
+        },
+        {
+          "source_rule_key": "team-a/allow-api-egress-for-normalizer:egress:1",
+          "rule_id": "team-a/allow-api-egress-for-normalizer:egress:1",
+          "direction": "Egress",
+          "source_rule_index": 1,
+          "raw_rule": {
+            "to": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "kubernetes.io/metadata.name": "kube-system"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "protocol": "UDP",
+                "port": 53
+              },
+              {
+                "protocol": "TCP",
+                "port": 53
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

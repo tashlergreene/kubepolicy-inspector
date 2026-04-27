@@ -1,0 +1,9 @@
+[flow-filter] waiting for input file: /data/normalized/flows.ndjson
+[flow-filter] waiting for input to be non-empty...
+[flow-filter] running filter: /data/normalized/flows.ndjson -> /data/normalized/flows.filtered.ndjson
+[ok] total=49 kept=0 dropped=49 drop_rate=1.000
+[ok] wrote: /data/normalized/flows.filtered.ndjson
+[ok] wrote: /data/normalized/flows.noise.ndjson
+[ok] wrote: /data/normalized/flows.noise_summary.json
+[flow-filter] writing done marker: /data/normalized/.filter_done
+[flow-filter] done. idling.

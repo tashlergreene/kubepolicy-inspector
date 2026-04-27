@@ -1,0 +1,23 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: traffic-churn
+  namespace: kpi-test
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: traffic
+        image: curlimages/curl:8.5.0
+        command:
+        - sh
+        - -c
+        - |
+          set -e
+          for i in $(seq 1 180); do
+            curl -sS http://b-svc/ >/dev/null || true
+            sleep 1
+          done
+  backoffLimit: 0
+

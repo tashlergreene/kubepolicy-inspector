@@ -1,0 +1,25 @@
+﻿# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python (if you use it)
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# Go (if you use it)
+bin/
+*.exe
+
+# Data / captures
+*.pcap
+*.pcapng
+data/
+tmp/
+logs/
+
+# Helm/k8s rendered output
+*.tgz

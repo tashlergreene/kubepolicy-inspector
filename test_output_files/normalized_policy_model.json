@@ -1,0 +1,57 @@
+{
+  "targets": [
+    {
+      "namespace": "kpi-test",
+      "pod_selector": {
+        "matchLabels": {
+          "app": "b"
+        }
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "target": {
+        "namespace": "kpi-test",
+        "pod_selector": {
+          "matchLabels": {
+            "app": "b"
+          }
+        }
+      },
+      "ingress_governed": true,
+      "egress_governed": false
+    }
+  ],
+  "deny_all": [],
+  "allowed_flows": [
+    {
+      "direction": "Ingress",
+      "src": {
+        "fixed_namespace": "kpi-test",
+        "namespace_selector": null,
+        "pod_selector": {
+          "matchLabels": {
+            "app": "a"
+          }
+        }
+      },
+      "dst": {
+        "fixed_namespace": "kpi-test",
+        "namespace_selector": null,
+        "pod_selector": {
+          "matchLabels": {
+            "app": "b"
+          }
+        }
+      },
+      "ports": [
+        {
+          "protocol": "TCP",
+          "port": 8080
+        }
+      ],
+      "all_ports": false
+    }
+  ]
+}

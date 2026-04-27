@@ -1,0 +1,7 @@
+[project]
+name = "kube-policy-inspector"
+version = "0.1.0"
+description = "Kubernetes network policy analysis tool"
+
+[tool.setuptools.packages.find]
+where = ["."]

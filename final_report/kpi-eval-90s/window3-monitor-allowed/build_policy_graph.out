@@ -1,0 +1,4 @@
+Processing 3 NetworkPolicies from manifest
+Wrote 1 policy-allowed edges to ./kpi-eval-90s/window3-monitor-allowed/policy-graph.json
+Ingress-selected workloads: 1
+Egress-selected workloads: 0

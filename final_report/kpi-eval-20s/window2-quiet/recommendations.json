@@ -1,0 +1,20 @@
+{
+  "schema_version": "kpi_recommendation_bundle.v3",
+  "summary": {
+    "recommendations_total": 0,
+    "high_severity_total": 0,
+    "medium_severity_total": 0,
+    "low_severity_total": 0,
+    "remove_unused_rule_total": 0,
+    "tighten_existing_rule_total": 0,
+    "tightened_policy_yaml_total": 0,
+    "missing_allow_total": 0,
+    "yaml_documents_total": 0
+  },
+  "inputs": {
+    "compare_graphs_used": "./kpi-eval-20s/window2-quiet/compare/compare.json",
+    "allowed_graph_used": "./kpi-eval-20s/window2-quiet/policy-graph.json",
+    "aggregate_windows_used": "./kpi-eval-20s/aggregate/aggregated_windows.json"
+  },
+  "recommendations": []
+}

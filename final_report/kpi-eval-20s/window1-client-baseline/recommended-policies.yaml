@@ -1,0 +1,843 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-client-egress-kpi-tightened
+  namespace: team-a
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: tightening
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+spec:
+  podSelector:
+    matchLabels:
+      role: client
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          role: api
+    ports:
+    - protocol: TCP
+      port: 8080
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          access-group: shared
+    ports:
+    - protocol: TCP
+      port: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-d4fbe58baa02
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: client-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-a
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: api-a
+    ports:
+    - protocol: TCP
+      port: 33956
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-2326524fc157
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: client-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-a
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: api-a
+    ports:
+    - protocol: TCP
+      port: 33968
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-3ff8ea3b97f3
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: client-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-a
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: api-a
+    ports:
+    - protocol: TCP
+      port: 33980
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-a2eca81a96dd
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: client-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-a
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: api-a
+    ports:
+    - protocol: TCP
+      port: 33992
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-a288835bff04
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: client-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-a
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: api-a
+    ports:
+    - protocol: TCP
+      port: 34002
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-5ddcee6cb2b2
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: client-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-a
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: api-a
+    ports:
+    - protocol: TCP
+      port: 34008
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-6dddd2422e7c
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: client-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-a
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: api-a
+    ports:
+    - protocol: TCP
+      port: 34020
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-1d84e5e593f7
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: client-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-a
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: api-a
+    ports:
+    - protocol: TCP
+      port: 34022
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-bb7511979bdd
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: client-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-a
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: api-a
+    ports:
+    - protocol: TCP
+      port: 34030
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-5da6424d4c61
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: client-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-a
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: api-a
+    ports:
+    - protocol: TCP
+      port: 34036
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-abb6c41b612f
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: client-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-a
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: api-a
+    ports:
+    - protocol: TCP
+      port: 34540
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-3f78c43afb91
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: client-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-a
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: api-a
+    ports:
+    - protocol: TCP
+      port: 34542
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-17be6a198f0e
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: client-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-a
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: api-a
+    ports:
+    - protocol: TCP
+      port: 34544
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-9739c7fbaf04
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: client-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-a
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: api-a
+    ports:
+    - protocol: TCP
+      port: 34554
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-ffcea05bcff5
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: client-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-a
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: api-a
+    ports:
+    - protocol: TCP
+      port: 34560
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-267c8bbad35a
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: client-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-a
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: api-a
+    ports:
+    - protocol: TCP
+      port: 34576
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-b6bb501c0abd
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: client-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-a
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: api-a
+    ports:
+    - protocol: TCP
+      port: 34584
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-7bff81392365
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: client-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-a
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: api-a
+    ports:
+    - protocol: TCP
+      port: 34590
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-4babfbd02d33
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: client-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-a
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: api-a
+    ports:
+    - protocol: TCP
+      port: 34606
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-c3e46fb84b8e
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: client-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-a
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: api-a
+    ports:
+    - protocol: TCP
+      port: 34614
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-07d45ba7eeeb
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: client-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-a
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: api-a
+    ports:
+    - protocol: TCP
+      port: 35594
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-56879ed06d1e
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: client-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-a
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: api-a
+    ports:
+    - protocol: TCP
+      port: 52884
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-05716e113e81
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: client-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-a
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: api-a
+    ports:
+    - protocol: TCP
+      port: 52898
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-a58b0e86e6b9
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: client-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-a
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: api-a
+    ports:
+    - protocol: TCP
+      port: 52900
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-ec5f73d4ca2e
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: client-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-a
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: api-a
+    ports:
+    - protocol: TCP
+      port: 52912
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-712cd5e6a7e8
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: client-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-a
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: api-a
+    ports:
+    - protocol: TCP
+      port: 52928
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-66e213c107ac
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: client-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-a
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: api-a
+    ports:
+    - protocol: TCP
+      port: 52934
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-f90a1842a00b
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: client-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-a
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: api-a
+    ports:
+    - protocol: TCP
+      port: 52948
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-9fa688c48a3d
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: client-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-a
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: api-a
+    ports:
+    - protocol: TCP
+      port: 52962

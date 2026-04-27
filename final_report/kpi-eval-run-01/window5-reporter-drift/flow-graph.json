@@ -1,0 +1,770 @@
+{
+  "schema_version": "observed_flow_graph.v3",
+  "identity_mode": "workload",
+  "nodes": [
+    {
+      "id": "pod:team-a/api-a",
+      "kind": "pod",
+      "namespace": "team-a",
+      "name": "api-a",
+      "raw_name": "api-a-68d7f7f845-clbdk",
+      "workload_name": "api-a",
+      "labels": {
+        "app": "api-a",
+        "app.kubernetes.io/name": "api-a",
+        "pod-template-hash": "68d7f7f845",
+        "role": "api"
+      }
+    },
+    {
+      "id": "pod:team-b/reporter-b",
+      "kind": "pod",
+      "namespace": "team-b",
+      "name": "reporter-b",
+      "raw_name": "reporter-b-667745668f-4xqf2",
+      "workload_name": "reporter-b",
+      "labels": {
+        "app": "reporter-b",
+        "app.kubernetes.io/name": "reporter-b",
+        "pod-template-hash": "667745668f",
+        "role": "reporter"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 33906,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 33920,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 33932,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 33940,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 33952,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 33966,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 33968,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 33970,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 33982,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 33990,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 35108,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 35120,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 40316,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 40320,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 40326,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 40328,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 40334,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 41766,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 41776,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 41784,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 41786,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 41788,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 41794,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 41806,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 41812,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 41818,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 42470,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 42472,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 42478,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 42494,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 42498,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 42500,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 42516,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 42520,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 42522,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 46156,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 46164,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 46178,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 46182,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 46194,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 46210,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 46220,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 46228,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 46232,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 46238,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 51464,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 51480,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 51488,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 51500,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 51506,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 51522,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 51538,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 51548,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 51556,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/reporter-b",
+      "protocol": "TCP",
+      "dst_port": 51572,
+      "count": 4,
+      "src_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ],
+      "dst_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ]
+    },
+    {
+      "src": "pod:team-b/reporter-b",
+      "dst": "pod:team-a/api-a",
+      "protocol": "TCP",
+      "dst_port": 8080,
+      "count": 330,
+      "src_raw_names": [
+        "reporter-b-667745668f-4xqf2"
+      ],
+      "dst_raw_names": [
+        "api-a-68d7f7f845-clbdk"
+      ]
+    }
+  ],
+  "summary": {
+    "nodes_total": 2,
+    "edges_total": 56,
+    "pod_nodes_total": 2,
+    "service_nodes_total": 0
+  }
+}

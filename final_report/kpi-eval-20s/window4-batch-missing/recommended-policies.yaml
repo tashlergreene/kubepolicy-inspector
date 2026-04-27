@@ -1,0 +1,503 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-6a145423fd12
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: api-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-d
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: batch-d
+    ports:
+    - protocol: TCP
+      port: 33294
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-2293338cf4db
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: api-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-d
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: batch-d
+    ports:
+    - protocol: TCP
+      port: 33310
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-8e7ef0399794
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: api-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-d
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: batch-d
+    ports:
+    - protocol: TCP
+      port: 33324
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-e04f5ee7aa68
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: api-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-d
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: batch-d
+    ports:
+    - protocol: TCP
+      port: 33338
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-568099176fc8
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: api-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-d
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: batch-d
+    ports:
+    - protocol: TCP
+      port: 33354
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-6355e9d20fc6
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: api-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-d
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: batch-d
+    ports:
+    - protocol: TCP
+      port: 35282
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-04fe165520e1
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: api-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-d
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: batch-d
+    ports:
+    - protocol: TCP
+      port: 35296
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-ec6f10c10fd2
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: api-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-d
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: batch-d
+    ports:
+    - protocol: TCP
+      port: 35304
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-ff2fcff4acc0
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: api-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-d
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: batch-d
+    ports:
+    - protocol: TCP
+      port: 35306
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-77daea0f5052
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: api-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-d
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: batch-d
+    ports:
+    - protocol: TCP
+      port: 35320
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-f1ced2e8b7fa
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: api-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-d
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: batch-d
+    ports:
+    - protocol: TCP
+      port: 38044
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-a6d032f749c2
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: api-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-d
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: batch-d
+    ports:
+    - protocol: TCP
+      port: 38052
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-09da30ef2fd5
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: api-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-d
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: batch-d
+    ports:
+    - protocol: TCP
+      port: 38068
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-9e38e6425d8b
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: api-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-d
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: batch-d
+    ports:
+    - protocol: TCP
+      port: 42404
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-c81810fa5b9b
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: api-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-d
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: batch-d
+    ports:
+    - protocol: TCP
+      port: 42418
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-8d5c44c2bcf8
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: api-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-d
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: batch-d
+    ports:
+    - protocol: TCP
+      port: 42428
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-5422179d53a3
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: api-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-d
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: batch-d
+    ports:
+    - protocol: TCP
+      port: 42436
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-812b0c508a27
+  namespace: team-a
+  labels:
+    app.kubernetes.io/managed-by: kube-policy-inspector
+  annotations:
+    kube-policy-inspector/generated: 'true'
+    kube-policy-inspector/recommendation-type: missing-allow
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: api-a
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: team-d
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: batch-d
+    ports:
+    - protocol: TCP
+      port: 42440

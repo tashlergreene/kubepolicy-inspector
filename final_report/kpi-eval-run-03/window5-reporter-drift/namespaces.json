@@ -1,0 +1,197 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "kind": "Namespace",
+            "metadata": {
+                "creationTimestamp": "2026-02-19T02:59:13Z",
+                "labels": {
+                    "kubernetes.io/metadata.name": "default"
+                },
+                "name": "default",
+                "resourceVersion": "22",
+                "uid": "7c0b5f1e-8176-41b6-8c8e-60bc0a68cc16"
+            },
+            "spec": {
+                "finalizers": [
+                    "kubernetes"
+                ]
+            },
+            "status": {
+                "phase": "Active"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Namespace",
+            "metadata": {
+                "creationTimestamp": "2026-02-19T02:59:13Z",
+                "labels": {
+                    "kubernetes.io/metadata.name": "kube-node-lease"
+                },
+                "name": "kube-node-lease",
+                "resourceVersion": "33",
+                "uid": "80ffeba5-b7d9-4d32-92ca-7c1b4d2e4a30"
+            },
+            "spec": {
+                "finalizers": [
+                    "kubernetes"
+                ]
+            },
+            "status": {
+                "phase": "Active"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Namespace",
+            "metadata": {
+                "creationTimestamp": "2026-02-19T02:59:13Z",
+                "labels": {
+                    "kubernetes.io/metadata.name": "kube-public"
+                },
+                "name": "kube-public",
+                "resourceVersion": "14",
+                "uid": "2fc67430-a626-4b0f-b006-d8691143ace2"
+            },
+            "spec": {
+                "finalizers": [
+                    "kubernetes"
+                ]
+            },
+            "status": {
+                "phase": "Active"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Namespace",
+            "metadata": {
+                "creationTimestamp": "2026-02-19T02:59:12Z",
+                "labels": {
+                    "kubernetes.io/metadata.name": "kube-system"
+                },
+                "name": "kube-system",
+                "resourceVersion": "10",
+                "uid": "6ce5d88a-23b3-4ba2-b3af-b15cd98a6f52"
+            },
+            "spec": {
+                "finalizers": [
+                    "kubernetes"
+                ]
+            },
+            "status": {
+                "phase": "Active"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Namespace",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Namespace\",\"metadata\":{\"annotations\":{},\"labels\":{\"access-group\":\"local\",\"kubernetes.io/metadata.name\":\"team-a\",\"project\":\"kpi-demo\"},\"name\":\"team-a\"}}\n"
+                },
+                "creationTimestamp": "2026-04-27T15:51:53Z",
+                "labels": {
+                    "access-group": "local",
+                    "kubernetes.io/metadata.name": "team-a",
+                    "project": "kpi-demo"
+                },
+                "name": "team-a",
+                "resourceVersion": "694333",
+                "uid": "97548670-f780-41e3-981d-66f2e9ac2679"
+            },
+            "spec": {
+                "finalizers": [
+                    "kubernetes"
+                ]
+            },
+            "status": {
+                "phase": "Active"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Namespace",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Namespace\",\"metadata\":{\"annotations\":{},\"labels\":{\"access-group\":\"shared\",\"kubernetes.io/metadata.name\":\"team-b\",\"project\":\"kpi-demo\"},\"name\":\"team-b\"}}\n"
+                },
+                "creationTimestamp": "2026-04-27T15:51:53Z",
+                "labels": {
+                    "access-group": "shared",
+                    "kubernetes.io/metadata.name": "team-b",
+                    "project": "kpi-demo"
+                },
+                "name": "team-b",
+                "resourceVersion": "694336",
+                "uid": "c303ce02-bdf1-4187-bab3-0935e099e3ef"
+            },
+            "spec": {
+                "finalizers": [
+                    "kubernetes"
+                ]
+            },
+            "status": {
+                "phase": "Active"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Namespace",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Namespace\",\"metadata\":{\"annotations\":{},\"labels\":{\"access-group\":\"isolated\",\"kubernetes.io/metadata.name\":\"team-c\",\"project\":\"kpi-demo\"},\"name\":\"team-c\"}}\n"
+                },
+                "creationTimestamp": "2026-04-27T15:51:53Z",
+                "labels": {
+                    "access-group": "isolated",
+                    "kubernetes.io/metadata.name": "team-c",
+                    "project": "kpi-demo"
+                },
+                "name": "team-c",
+                "resourceVersion": "694339",
+                "uid": "3869b92b-e26b-49d4-97e6-c092ff56f0e3"
+            },
+            "spec": {
+                "finalizers": [
+                    "kubernetes"
+                ]
+            },
+            "status": {
+                "phase": "Active"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Namespace",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Namespace\",\"metadata\":{\"annotations\":{},\"labels\":{\"access-group\":\"batch\",\"kubernetes.io/metadata.name\":\"team-d\",\"project\":\"kpi-demo\"},\"name\":\"team-d\"}}\n"
+                },
+                "creationTimestamp": "2026-04-27T15:51:53Z",
+                "labels": {
+                    "access-group": "batch",
+                    "kubernetes.io/metadata.name": "team-d",
+                    "project": "kpi-demo"
+                },
+                "name": "team-d",
+                "resourceVersion": "694342",
+                "uid": "435d3e91-0dc2-4de3-bd21-0a01ee2895ce"
+            },
+            "spec": {
+                "finalizers": [
+                    "kubernetes"
+                ]
+            },
+            "status": {
+                "phase": "Active"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

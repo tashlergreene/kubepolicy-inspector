@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: a
+  namespace: kpi-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: a }
+  template:
+    metadata:
+      labels: { app: a }
+    spec:
+      containers:
+      - name: a
+        image: curlimages/curl:8.5.0
+        command: ["sh","-c","sleep 365d"]
+

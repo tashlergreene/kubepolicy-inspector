@@ -1,0 +1,4 @@
+NAMESPACE   NAME                          POD-SELECTOR   AGE
+team-a      allow-api-ingress             role=api       3m7s
+team-a      allow-client-egress           role=client    3m7s
+team-a      default-deny-team-a-ingress   <none>         3m7s

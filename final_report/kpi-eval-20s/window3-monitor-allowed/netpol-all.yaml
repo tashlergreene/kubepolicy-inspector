@@ -1,0 +1,106 @@
+apiVersion: v1
+items:
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-api-ingress","namespace":"team-a"},"spec":{"ingress":[{"from":[{"namespaceSelector":{"matchLabels":{"access-group":"shared"}}}],"ports":[{"port":8080,"protocol":"TCP"}]},{"from":[{"podSelector":{"matchLabels":{"role":"client"}}}],"ports":[{"port":8080,"protocol":"TCP"}]},{"from":[{"namespaceSelector":{"matchLabels":{"access-group":"shared"}},"podSelector":{"matchLabels":{"role":"debug"}}}],"ports":[{"port":8080,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"role":"api"}},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-04-27T16:11:37Z"
+    generation: 1
+    name: allow-api-ingress
+    namespace: team-a
+    resourceVersion: "695243"
+    uid: c891f63c-e4b2-4f6d-a1cc-e87c34f75a42
+  spec:
+    ingress:
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            access-group: shared
+      ports:
+      - port: 8080
+        protocol: TCP
+    - from:
+      - podSelector:
+          matchLabels:
+            role: client
+      ports:
+      - port: 8080
+        protocol: TCP
+    - from:
+      - namespaceSelector:
+          matchLabels:
+            access-group: shared
+        podSelector:
+          matchLabels:
+            role: debug
+      ports:
+      - port: 8080
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        role: api
+    policyTypes:
+    - Ingress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"allow-client-egress","namespace":"team-a"},"spec":{"egress":[{"ports":[{"port":8080,"protocol":"TCP"}],"to":[{"podSelector":{"matchLabels":{"role":"api"}}}]},{"ports":[{"port":8080,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"access-group":"shared"}}}]},{"ports":[{"port":53,"protocol":"UDP"},{"port":53,"protocol":"TCP"}],"to":[{"namespaceSelector":{"matchLabels":{"kubernetes.io/metadata.name":"kube-system"}}}]}],"podSelector":{"matchLabels":{"role":"client"}},"policyTypes":["Egress"]}}
+    creationTimestamp: "2026-04-27T16:11:37Z"
+    generation: 1
+    name: allow-client-egress
+    namespace: team-a
+    resourceVersion: "695244"
+    uid: e43db190-cc98-4d69-868b-21f35673e700
+  spec:
+    egress:
+    - ports:
+      - port: 8080
+        protocol: TCP
+      to:
+      - podSelector:
+          matchLabels:
+            role: api
+    - ports:
+      - port: 8080
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            access-group: shared
+    - ports:
+      - port: 53
+        protocol: UDP
+      - port: 53
+        protocol: TCP
+      to:
+      - namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: kube-system
+    podSelector:
+      matchLabels:
+        role: client
+    policyTypes:
+    - Egress
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"name":"default-deny-team-a-ingress","namespace":"team-a"},"spec":{"podSelector":{},"policyTypes":["Ingress"]}}
+    creationTimestamp: "2026-04-27T16:11:37Z"
+    generation: 1
+    name: default-deny-team-a-ingress
+    namespace: team-a
+    resourceVersion: "695242"
+    uid: 374e4f24-c737-4497-b33a-5b83d97be01a
+  spec:
+    podSelector: {}
+    policyTypes:
+    - Ingress
+kind: List
+metadata:
+  resourceVersion: ""

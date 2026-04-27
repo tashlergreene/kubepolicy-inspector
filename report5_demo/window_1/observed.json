@@ -1,0 +1,16 @@
+{
+  "edges": [
+    {
+      "src": "pod:team-a/client-a-9b46df998-sfhrd",
+      "dst": "pod:team-a/api-a-7869666f45-rnj4h",
+      "port": 8080,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:team-b/monitor-b-89bbd5b44-rftzs",
+      "dst": "pod:team-a/api-a-7869666f45-rnj4h",
+      "port": 8080,
+      "protocol": "TCP"
+    }
+  ]
+}

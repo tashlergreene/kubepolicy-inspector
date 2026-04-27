@@ -1,0 +1,316 @@
+{
+  "edges": [
+    {
+      "src": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "dst": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "port": 8080,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42088,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42094,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42108,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42122,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42128,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42144,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42158,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42170,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42174,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42180,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42184,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42188,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42190,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42206,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42218,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42226,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42232,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42236,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42244,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42254,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42258,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42266,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42278,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42282,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42290,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42304,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42308,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42324,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42330,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42336,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42342,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42344,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42352,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42354,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42362,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42370,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42386,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42394,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42402,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42414,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42418,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42420,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42428,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42444,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42456,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42468,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42476,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42480,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42490,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42506,
+      "protocol": "TCP"
+    },
+    {
+      "src": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "dst": "pod:kpi-test/traffic-a-to-b-5v8xf",
+      "port": 42518,
+      "protocol": "TCP"
+    }
+  ]
+}

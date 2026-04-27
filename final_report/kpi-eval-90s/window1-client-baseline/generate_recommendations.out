@@ -1,0 +1,12 @@
+Recommendations total:         99
+High severity total:           97
+Medium severity total:         2
+Low severity total:            0
+Remove unused rule total:      1
+Tighten existing rule total:   0
+Tightened policy YAML total:   1
+Missing allow total:           97
+YAML documents total:          98
+
+Wrote recommendation bundle to ./kpi-eval-90s/window1-client-baseline/recommendations.json
+Wrote YAML bundle to           ./kpi-eval-90s/window1-client-baseline/recommended-policies.yaml

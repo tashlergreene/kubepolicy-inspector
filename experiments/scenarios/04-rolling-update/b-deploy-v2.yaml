@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: b
+  namespace: kpi-test
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: b }
+  template:
+    metadata:
+      labels:
+        app: b
+        version: v2
+    spec:
+      containers:
+      - name: b
+        image: hashicorp/http-echo:1.0
+        args: ["-listen=:8080", "-text=v2"]
+        ports:
+        - containerPort: 8080
+

@@ -1,0 +1,10 @@
+NAMESPACE     NAME                                      READY   STATUS      RESTARTS       AGE     IP            NODE          NOMINATED NODE   READINESS GATES
+kube-system   coredns-695cbbfcb9-nhqpp                  1/1     Running     6 (95m ago)    67d     10.42.0.186   tashlercomp   <none>           <none>
+kube-system   helm-install-traefik-crd-msq7n            0/1     Completed   0              67d     <none>        tashlercomp   <none>           <none>
+kube-system   helm-install-traefik-spc7t                0/1     Completed   2              67d     <none>        tashlercomp   <none>           <none>
+kube-system   local-path-provisioner-546dfc6456-27xft   1/1     Running     6 (95m ago)    67d     10.42.0.182   tashlercomp   <none>           <none>
+kube-system   metrics-server-c8774f4f4-wzpcx            1/1     Running     6 (95m ago)    67d     10.42.0.184   tashlercomp   <none>           <none>
+kube-system   svclb-traefik-1742bec9-7gmcw              2/2     Running     12 (95m ago)   67d     10.42.0.187   tashlercomp   <none>           <none>
+kube-system   traefik-55db578d67-qqh5l                  1/1     Running     6 (95m ago)    67d     10.42.0.183   tashlercomp   <none>           <none>
+team-a        api-a-68d7f7f845-tfxfm                    6/6     Running     0              6m56s   10.42.0.215   tashlercomp   <none>           <none>
+team-b        monitor-b-7d44849bc4-jvhhs                1/1     Running     0              68s     10.42.0.217   tashlercomp   <none>           <none>

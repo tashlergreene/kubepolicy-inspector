@@ -1,0 +1,289 @@
+{
+  "schema_version": "observed_flow_graph.v3",
+  "identity_mode": "workload",
+  "nodes": [
+    {
+      "id": "pod:team-a/api-a",
+      "kind": "pod",
+      "namespace": "team-a",
+      "name": "api-a",
+      "raw_name": "api-a-68d7f7f845-njzxg",
+      "workload_name": "api-a",
+      "labels": {
+        "app": "api-a",
+        "app.kubernetes.io/name": "api-a",
+        "pod-template-hash": "68d7f7f845",
+        "role": "api"
+      }
+    },
+    {
+      "id": "pod:team-d/batch-d",
+      "kind": "pod",
+      "namespace": "team-d",
+      "name": "batch-d",
+      "raw_name": "batch-d-b74458cdc-tspcd",
+      "workload_name": "batch-d",
+      "labels": {
+        "app": "batch-d",
+        "app.kubernetes.io/name": "batch-d",
+        "pod-template-hash": "b74458cdc",
+        "role": "batch"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-d/batch-d",
+      "protocol": "TCP",
+      "dst_port": 8080,
+      "count": 108,
+      "src_raw_names": [
+        "api-a-68d7f7f845-njzxg"
+      ],
+      "dst_raw_names": [
+        "batch-d-b74458cdc-tspcd"
+      ]
+    },
+    {
+      "src": "pod:team-d/batch-d",
+      "dst": "pod:team-a/api-a",
+      "protocol": "TCP",
+      "dst_port": 33294,
+      "count": 4,
+      "src_raw_names": [
+        "batch-d-b74458cdc-tspcd"
+      ],
+      "dst_raw_names": [
+        "api-a-68d7f7f845-njzxg"
+      ]
+    },
+    {
+      "src": "pod:team-d/batch-d",
+      "dst": "pod:team-a/api-a",
+      "protocol": "TCP",
+      "dst_port": 33310,
+      "count": 4,
+      "src_raw_names": [
+        "batch-d-b74458cdc-tspcd"
+      ],
+      "dst_raw_names": [
+        "api-a-68d7f7f845-njzxg"
+      ]
+    },
+    {
+      "src": "pod:team-d/batch-d",
+      "dst": "pod:team-a/api-a",
+      "protocol": "TCP",
+      "dst_port": 33324,
+      "count": 4,
+      "src_raw_names": [
+        "batch-d-b74458cdc-tspcd"
+      ],
+      "dst_raw_names": [
+        "api-a-68d7f7f845-njzxg"
+      ]
+    },
+    {
+      "src": "pod:team-d/batch-d",
+      "dst": "pod:team-a/api-a",
+      "protocol": "TCP",
+      "dst_port": 33338,
+      "count": 4,
+      "src_raw_names": [
+        "batch-d-b74458cdc-tspcd"
+      ],
+      "dst_raw_names": [
+        "api-a-68d7f7f845-njzxg"
+      ]
+    },
+    {
+      "src": "pod:team-d/batch-d",
+      "dst": "pod:team-a/api-a",
+      "protocol": "TCP",
+      "dst_port": 33354,
+      "count": 4,
+      "src_raw_names": [
+        "batch-d-b74458cdc-tspcd"
+      ],
+      "dst_raw_names": [
+        "api-a-68d7f7f845-njzxg"
+      ]
+    },
+    {
+      "src": "pod:team-d/batch-d",
+      "dst": "pod:team-a/api-a",
+      "protocol": "TCP",
+      "dst_port": 35282,
+      "count": 4,
+      "src_raw_names": [
+        "batch-d-b74458cdc-tspcd"
+      ],
+      "dst_raw_names": [
+        "api-a-68d7f7f845-njzxg"
+      ]
+    },
+    {
+      "src": "pod:team-d/batch-d",
+      "dst": "pod:team-a/api-a",
+      "protocol": "TCP",
+      "dst_port": 35296,
+      "count": 4,
+      "src_raw_names": [
+        "batch-d-b74458cdc-tspcd"
+      ],
+      "dst_raw_names": [
+        "api-a-68d7f7f845-njzxg"
+      ]
+    },
+    {
+      "src": "pod:team-d/batch-d",
+      "dst": "pod:team-a/api-a",
+      "protocol": "TCP",
+      "dst_port": 35304,
+      "count": 4,
+      "src_raw_names": [
+        "batch-d-b74458cdc-tspcd"
+      ],
+      "dst_raw_names": [
+        "api-a-68d7f7f845-njzxg"
+      ]
+    },
+    {
+      "src": "pod:team-d/batch-d",
+      "dst": "pod:team-a/api-a",
+      "protocol": "TCP",
+      "dst_port": 35306,
+      "count": 4,
+      "src_raw_names": [
+        "batch-d-b74458cdc-tspcd"
+      ],
+      "dst_raw_names": [
+        "api-a-68d7f7f845-njzxg"
+      ]
+    },
+    {
+      "src": "pod:team-d/batch-d",
+      "dst": "pod:team-a/api-a",
+      "protocol": "TCP",
+      "dst_port": 35320,
+      "count": 4,
+      "src_raw_names": [
+        "batch-d-b74458cdc-tspcd"
+      ],
+      "dst_raw_names": [
+        "api-a-68d7f7f845-njzxg"
+      ]
+    },
+    {
+      "src": "pod:team-d/batch-d",
+      "dst": "pod:team-a/api-a",
+      "protocol": "TCP",
+      "dst_port": 38044,
+      "count": 4,
+      "src_raw_names": [
+        "batch-d-b74458cdc-tspcd"
+      ],
+      "dst_raw_names": [
+        "api-a-68d7f7f845-njzxg"
+      ]
+    },
+    {
+      "src": "pod:team-d/batch-d",
+      "dst": "pod:team-a/api-a",
+      "protocol": "TCP",
+      "dst_port": 38052,
+      "count": 4,
+      "src_raw_names": [
+        "batch-d-b74458cdc-tspcd"
+      ],
+      "dst_raw_names": [
+        "api-a-68d7f7f845-njzxg"
+      ]
+    },
+    {
+      "src": "pod:team-d/batch-d",
+      "dst": "pod:team-a/api-a",
+      "protocol": "TCP",
+      "dst_port": 38068,
+      "count": 4,
+      "src_raw_names": [
+        "batch-d-b74458cdc-tspcd"
+      ],
+      "dst_raw_names": [
+        "api-a-68d7f7f845-njzxg"
+      ]
+    },
+    {
+      "src": "pod:team-d/batch-d",
+      "dst": "pod:team-a/api-a",
+      "protocol": "TCP",
+      "dst_port": 42404,
+      "count": 4,
+      "src_raw_names": [
+        "batch-d-b74458cdc-tspcd"
+      ],
+      "dst_raw_names": [
+        "api-a-68d7f7f845-njzxg"
+      ]
+    },
+    {
+      "src": "pod:team-d/batch-d",
+      "dst": "pod:team-a/api-a",
+      "protocol": "TCP",
+      "dst_port": 42418,
+      "count": 4,
+      "src_raw_names": [
+        "batch-d-b74458cdc-tspcd"
+      ],
+      "dst_raw_names": [
+        "api-a-68d7f7f845-njzxg"
+      ]
+    },
+    {
+      "src": "pod:team-d/batch-d",
+      "dst": "pod:team-a/api-a",
+      "protocol": "TCP",
+      "dst_port": 42428,
+      "count": 4,
+      "src_raw_names": [
+        "batch-d-b74458cdc-tspcd"
+      ],
+      "dst_raw_names": [
+        "api-a-68d7f7f845-njzxg"
+      ]
+    },
+    {
+      "src": "pod:team-d/batch-d",
+      "dst": "pod:team-a/api-a",
+      "protocol": "TCP",
+      "dst_port": 42436,
+      "count": 4,
+      "src_raw_names": [
+        "batch-d-b74458cdc-tspcd"
+      ],
+      "dst_raw_names": [
+        "api-a-68d7f7f845-njzxg"
+      ]
+    },
+    {
+      "src": "pod:team-d/batch-d",
+      "dst": "pod:team-a/api-a",
+      "protocol": "TCP",
+      "dst_port": 42440,
+      "count": 4,
+      "src_raw_names": [
+        "batch-d-b74458cdc-tspcd"
+      ],
+      "dst_raw_names": [
+        "api-a-68d7f7f845-njzxg"
+      ]
+    }
+  ],
+  "summary": {
+    "nodes_total": 2,
+    "edges_total": 19,
+    "pod_nodes_total": 2,
+    "service_nodes_total": 0
+  }
+}

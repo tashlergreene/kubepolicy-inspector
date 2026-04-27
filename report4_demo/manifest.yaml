@@ -1,0 +1,370 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: team-a
+  labels:
+    kubernetes.io/metadata.name: team-a
+    access-group: local
+    project: kpi-report4
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: team-b
+  labels:
+    kubernetes.io/metadata.name: team-b
+    access-group: shared
+    project: kpi-report4
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: team-c
+  labels:
+    kubernetes.io/metadata.name: team-c
+    access-group: isolated
+    project: kpi-report4
+
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: kpi-normalizer
+  namespace: team-a
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: kpi-normalizer-read-report4
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "services", "endpoints", "namespaces"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["discovery.k8s.io"]
+    resources: ["endpointslices"]
+    verbs: ["get", "list", "watch"]
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: kpi-normalizer-read-report4-binding
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: kpi-normalizer-read-report4
+subjects:
+  - kind: ServiceAccount
+    name: kpi-normalizer
+    namespace: team-a
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-a
+  namespace: team-a
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api-a
+      role: api
+  template:
+    metadata:
+      labels:
+        app: api-a
+        role: api
+    spec:
+      serviceAccountName: kpi-normalizer
+      volumes:
+        - name: flow-data
+          emptyDir: {}
+      initContainers:
+        - name: init-flow-dirs
+          image: busybox:1.36
+          command: ["sh", "-c"]
+          args:
+            - |
+              mkdir -p /data/raw /data/normalized
+              chmod -R 777 /data
+          volumeMounts:
+            - name: flow-data
+              mountPath: /data
+      containers:
+        - name: api
+          image: hashicorp/http-echo:1.0
+          args: ["-listen=:8080", "-text=hello-from-api-a"]
+          ports:
+            - containerPort: 8080
+
+        - name: collector
+          image: kpi-collector:dev
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: KPI_OUT
+              value: /data/raw/flows.ndjson
+            - name: KPI_TSHARK_IFACE
+              value: any
+            - name: KPI_CAPTURE_FILTER
+              value: "tcp and not port 53"
+          volumeMounts:
+            - name: flow-data
+              mountPath: /data
+          securityContext:
+            runAsUser: 0
+            allowPrivilegeEscalation: false
+            capabilities:
+              add: ["NET_ADMIN", "NET_RAW"]
+
+        - name: normalizer
+          image: kpi-collector:dev
+          imagePullPolicy: IfNotPresent
+          command: ["sh", "-c"]
+          args:
+            - |
+              mkdir -p /data/raw /data/normalized
+              echo "[normalizer] starting loop..."
+              while true; do
+                if [ -f /data/raw/flows.ndjson ]; then
+                  /app/normalize_flows.py \
+                    --in /data/raw/flows.ndjson \
+                    --out /data/normalized/flows.ndjson \
+                    --refresh-seconds ${KPI_REFRESH_SECONDS:-5} || true
+                fi
+                sleep 5
+              done
+          env:
+            - name: KPI_REFRESH_SECONDS
+              value: "5"
+          volumeMounts:
+            - name: flow-data
+              mountPath: /data
+
+        - name: flow-filter
+          image: kpi/flow-filter:dev
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            runAsUser: 0
+            runAsGroup: 0
+            allowPrivilegeEscalation: false
+          env:
+            - name: IN
+              value: /data/normalized/flows.ndjson
+            - name: OUT_PREFIX
+              value: /data/normalized/flows
+            - name: DONE_FILE
+              value: /data/normalized/.filter_done
+          volumeMounts:
+            - name: flow-data
+              mountPath: /data
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-a-svc
+  namespace: team-a
+spec:
+  selector:
+    app: api-a
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: client-a
+  namespace: team-a
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: client-a
+      role: client
+  template:
+    metadata:
+      labels:
+        app: client-a
+        role: client
+    spec:
+      containers:
+        - name: client
+          image: curlimages/curl:8.5.0
+          command: ["sh", "-c"]
+          args:
+            - |
+              echo "team-a client starting"
+              sleep 20
+              while true; do
+                curl -fsS --max-time 2 http://api-a-svc/ >/dev/null && echo "client-a ok" || echo "client-a fail"
+                sleep 1
+              done
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: monitor-b
+  namespace: team-b
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: monitor-b
+      role: monitor
+  template:
+    metadata:
+      labels:
+        app: monitor-b
+        role: monitor
+    spec:
+      containers:
+        - name: monitor
+          image: curlimages/curl:8.5.0
+          command: ["sh", "-c"]
+          args:
+            - |
+              echo "team-b monitor starting"
+              sleep 20
+              while true; do
+                curl -fsS --max-time 2 http://api-a-svc.team-a.svc.cluster.local/ >/dev/null && echo "monitor-b ok" || echo "monitor-b fail"
+                sleep 1
+              done
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: outsider-c
+  namespace: team-c
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: outsider-c
+      role: outsider
+  template:
+    metadata:
+      labels:
+        app: outsider-c
+        role: outsider
+    spec:
+      containers:
+        - name: outsider
+          image: curlimages/curl:8.5.0
+          command: ["sh", "-c"]
+          args:
+            - |
+              echo "team-c outsider starting"
+              sleep 20
+              while true; do
+                curl -sS --max-time 2 http://api-a-svc.team-a.svc.cluster.local/ >/dev/null && echo "outsider unexpected success" || echo "outsider denied"
+                sleep 2
+              done
+
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-team-a
+  namespace: team-a
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress
+
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-api-ingress
+  namespace: team-a
+spec:
+  podSelector:
+    matchLabels:
+      role: api
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              role: client
+      ports:
+        - protocol: TCP
+          port: 8080
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              access-group: shared
+          podSelector:
+            matchLabels:
+              role: monitor
+      ports:
+        - protocol: TCP
+          port: 8080
+
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-client-egress
+  namespace: team-a
+spec:
+  podSelector:
+    matchLabels:
+      role: client
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              role: api
+      ports:
+        - protocol: TCP
+          port: 8080
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-api-egress-for-normalizer
+  namespace: team-a
+spec:
+  podSelector:
+    matchLabels:
+      app: api-a
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - ipBlock:
+            cidr: 172.19.56.130/32
+      ports:
+        - protocol: TCP
+          port: 6443
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

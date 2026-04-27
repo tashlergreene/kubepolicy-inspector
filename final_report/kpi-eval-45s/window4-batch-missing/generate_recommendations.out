@@ -1,0 +1,12 @@
+Recommendations total:         30
+High severity total:           30
+Medium severity total:         0
+Low severity total:            0
+Remove unused rule total:      0
+Tighten existing rule total:   0
+Tightened policy YAML total:   0
+Missing allow total:           30
+YAML documents total:          30
+
+Wrote recommendation bundle to ./kpi-eval-45s/window4-batch-missing/recommendations.json
+Wrote YAML bundle to           ./kpi-eval-45s/window4-batch-missing/recommended-policies.yaml

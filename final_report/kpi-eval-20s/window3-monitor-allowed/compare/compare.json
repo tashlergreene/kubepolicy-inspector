@@ -1,0 +1,486 @@
+{
+  "summary": {
+    "observed_edges": 28,
+    "allowed_edges": 1,
+    "matched_observed_edges": 28,
+    "matched_by_explicit_rule": 1,
+    "matched_by_default_allow": 27,
+    "unmatched_observed_edges": 0,
+    "rules_total": 1,
+    "rules_with_hits": 1,
+    "rules_without_hits": 0,
+    "unused_rules_total": 0,
+    "partially_over_permissive_rules_total": 0,
+    "broad_scope_candidates_total": 0,
+    "high_risk_broad_permissions_total": 0
+  },
+  "default_semantics": {
+    "ingress_selected_workloads": [
+      "pod:team-a/api-a"
+    ],
+    "egress_selected_workloads": []
+  },
+  "rule_hits": [
+    {
+      "rule_id": "team-a/allow-api-ingress:ingress:0",
+      "source_rule_key": "team-a/allow-api-ingress:ingress:0",
+      "source_rule_index": 0,
+      "direction": "Ingress",
+      "policy_name": "allow-api-ingress",
+      "policy_namespace": "team-a",
+      "policy_uid": null,
+      "policy_kind": "NetworkPolicy",
+      "policy_types": [
+        "Ingress"
+      ],
+      "hit_count": 1,
+      "allowed_edges": [
+        "pod:team-b/monitor-b -> pod:team-a/api-a:8080/TCP"
+      ],
+      "matched_edges": [
+        "pod:team-b/monitor-b -> pod:team-a/api-a:8080/TCP"
+      ],
+      "unused_allowed_edges": [],
+      "allowed_peers": [
+        "pod:team-b/monitor-b"
+      ],
+      "observed_peers": [
+        "pod:team-b/monitor-b"
+      ],
+      "unused_peers": [],
+      "allowed_ports": [
+        "8080/TCP"
+      ],
+      "observed_ports": [
+        "8080/TCP"
+      ],
+      "unused_ports": [],
+      "allowed_dependencies": [
+        "pod:team-b/monitor-b|8080/TCP"
+      ],
+      "observed_dependencies": [
+        "pod:team-b/monitor-b|8080/TCP"
+      ],
+      "unused_dependencies": [],
+      "peer_usage_ratio": 1.0,
+      "port_usage_ratio": 1.0,
+      "dependency_usage_ratio": 1.0,
+      "findings": [],
+      "unused": false,
+      "partially_over_permissive": false,
+      "broad_scope_candidate": false,
+      "high_risk_broad_permission": false,
+      "high_risk_broad_reasons": [
+        "namespace_selector_all_pods"
+      ]
+    }
+  ],
+  "edge_hits": [
+    {
+      "src": "pod:team-b/monitor-b",
+      "dst": "pod:team-a/api-a",
+      "protocol": "TCP",
+      "dst_port": 8080,
+      "hit_count": 1,
+      "rule_ids": [
+        "team-a/allow-api-ingress:ingress:0"
+      ],
+      "rules": [
+        {
+          "rule_id": "team-a/allow-api-ingress:ingress:0",
+          "source_rule_key": "team-a/allow-api-ingress:ingress:0",
+          "source_rule_index": 0,
+          "direction": "Ingress",
+          "policy_name": "allow-api-ingress",
+          "policy_namespace": "team-a",
+          "policy_uid": null,
+          "policy_kind": "NetworkPolicy",
+          "policy_types": [
+            "Ingress"
+          ],
+          "peer_scope_type": "namespace_selector_all_pods",
+          "peer_resolved_count": 1,
+          "peer_has_fixed_namespace": false,
+          "peer_has_namespace_selector": true,
+          "peer_namespace_selector_is_all": false,
+          "peer_pod_selector_is_all": true,
+          "is_broad_peer_scope": true,
+          "peer_broad_reasons": [
+            "namespace_selector_all_pods"
+          ],
+          "port_scope_type": "specific_ports",
+          "is_broad_port_scope": false,
+          "port_broad_reasons": []
+        }
+      ]
+    }
+  ],
+  "unused_rules": [],
+  "partially_over_permissive_rules": [],
+  "broad_scope_candidates": [],
+  "high_risk_broad_permissions": [],
+  "semantically_allowed_default": [
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/monitor-b",
+      "protocol": "TCP",
+      "dst_port": 35768,
+      "match_type": "default_allow",
+      "reason": "both directions were outside policy coverage, so Kubernetes default allow applies",
+      "ingress_selected": false,
+      "egress_selected": false,
+      "ingress_decision": "default_allow",
+      "egress_decision": "default_allow"
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/monitor-b",
+      "protocol": "TCP",
+      "dst_port": 35776,
+      "match_type": "default_allow",
+      "reason": "both directions were outside policy coverage, so Kubernetes default allow applies",
+      "ingress_selected": false,
+      "egress_selected": false,
+      "ingress_decision": "default_allow",
+      "egress_decision": "default_allow"
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/monitor-b",
+      "protocol": "TCP",
+      "dst_port": 35786,
+      "match_type": "default_allow",
+      "reason": "both directions were outside policy coverage, so Kubernetes default allow applies",
+      "ingress_selected": false,
+      "egress_selected": false,
+      "ingress_decision": "default_allow",
+      "egress_decision": "default_allow"
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/monitor-b",
+      "protocol": "TCP",
+      "dst_port": 35790,
+      "match_type": "default_allow",
+      "reason": "both directions were outside policy coverage, so Kubernetes default allow applies",
+      "ingress_selected": false,
+      "egress_selected": false,
+      "ingress_decision": "default_allow",
+      "egress_decision": "default_allow"
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/monitor-b",
+      "protocol": "TCP",
+      "dst_port": 35802,
+      "match_type": "default_allow",
+      "reason": "both directions were outside policy coverage, so Kubernetes default allow applies",
+      "ingress_selected": false,
+      "egress_selected": false,
+      "ingress_decision": "default_allow",
+      "egress_decision": "default_allow"
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/monitor-b",
+      "protocol": "TCP",
+      "dst_port": 35814,
+      "match_type": "default_allow",
+      "reason": "both directions were outside policy coverage, so Kubernetes default allow applies",
+      "ingress_selected": false,
+      "egress_selected": false,
+      "ingress_decision": "default_allow",
+      "egress_decision": "default_allow"
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/monitor-b",
+      "protocol": "TCP",
+      "dst_port": 35818,
+      "match_type": "default_allow",
+      "reason": "both directions were outside policy coverage, so Kubernetes default allow applies",
+      "ingress_selected": false,
+      "egress_selected": false,
+      "ingress_decision": "default_allow",
+      "egress_decision": "default_allow"
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/monitor-b",
+      "protocol": "TCP",
+      "dst_port": 35820,
+      "match_type": "default_allow",
+      "reason": "both directions were outside policy coverage, so Kubernetes default allow applies",
+      "ingress_selected": false,
+      "egress_selected": false,
+      "ingress_decision": "default_allow",
+      "egress_decision": "default_allow"
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/monitor-b",
+      "protocol": "TCP",
+      "dst_port": 40268,
+      "match_type": "default_allow",
+      "reason": "both directions were outside policy coverage, so Kubernetes default allow applies",
+      "ingress_selected": false,
+      "egress_selected": false,
+      "ingress_decision": "default_allow",
+      "egress_decision": "default_allow"
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/monitor-b",
+      "protocol": "TCP",
+      "dst_port": 40284,
+      "match_type": "default_allow",
+      "reason": "both directions were outside policy coverage, so Kubernetes default allow applies",
+      "ingress_selected": false,
+      "egress_selected": false,
+      "ingress_decision": "default_allow",
+      "egress_decision": "default_allow"
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/monitor-b",
+      "protocol": "TCP",
+      "dst_port": 40300,
+      "match_type": "default_allow",
+      "reason": "both directions were outside policy coverage, so Kubernetes default allow applies",
+      "ingress_selected": false,
+      "egress_selected": false,
+      "ingress_decision": "default_allow",
+      "egress_decision": "default_allow"
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/monitor-b",
+      "protocol": "TCP",
+      "dst_port": 40306,
+      "match_type": "default_allow",
+      "reason": "both directions were outside policy coverage, so Kubernetes default allow applies",
+      "ingress_selected": false,
+      "egress_selected": false,
+      "ingress_decision": "default_allow",
+      "egress_decision": "default_allow"
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/monitor-b",
+      "protocol": "TCP",
+      "dst_port": 40310,
+      "match_type": "default_allow",
+      "reason": "both directions were outside policy coverage, so Kubernetes default allow applies",
+      "ingress_selected": false,
+      "egress_selected": false,
+      "ingress_decision": "default_allow",
+      "egress_decision": "default_allow"
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/monitor-b",
+      "protocol": "TCP",
+      "dst_port": 40312,
+      "match_type": "default_allow",
+      "reason": "both directions were outside policy coverage, so Kubernetes default allow applies",
+      "ingress_selected": false,
+      "egress_selected": false,
+      "ingress_decision": "default_allow",
+      "egress_decision": "default_allow"
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/monitor-b",
+      "protocol": "TCP",
+      "dst_port": 40322,
+      "match_type": "default_allow",
+      "reason": "both directions were outside policy coverage, so Kubernetes default allow applies",
+      "ingress_selected": false,
+      "egress_selected": false,
+      "ingress_decision": "default_allow",
+      "egress_decision": "default_allow"
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/monitor-b",
+      "protocol": "TCP",
+      "dst_port": 40326,
+      "match_type": "default_allow",
+      "reason": "both directions were outside policy coverage, so Kubernetes default allow applies",
+      "ingress_selected": false,
+      "egress_selected": false,
+      "ingress_decision": "default_allow",
+      "egress_decision": "default_allow"
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/monitor-b",
+      "protocol": "TCP",
+      "dst_port": 40332,
+      "match_type": "default_allow",
+      "reason": "both directions were outside policy coverage, so Kubernetes default allow applies",
+      "ingress_selected": false,
+      "egress_selected": false,
+      "ingress_decision": "default_allow",
+      "egress_decision": "default_allow"
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/monitor-b",
+      "protocol": "TCP",
+      "dst_port": 40338,
+      "match_type": "default_allow",
+      "reason": "both directions were outside policy coverage, so Kubernetes default allow applies",
+      "ingress_selected": false,
+      "egress_selected": false,
+      "ingress_decision": "default_allow",
+      "egress_decision": "default_allow"
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/monitor-b",
+      "protocol": "TCP",
+      "dst_port": 48312,
+      "match_type": "default_allow",
+      "reason": "both directions were outside policy coverage, so Kubernetes default allow applies",
+      "ingress_selected": false,
+      "egress_selected": false,
+      "ingress_decision": "default_allow",
+      "egress_decision": "default_allow"
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/monitor-b",
+      "protocol": "TCP",
+      "dst_port": 48316,
+      "match_type": "default_allow",
+      "reason": "both directions were outside policy coverage, so Kubernetes default allow applies",
+      "ingress_selected": false,
+      "egress_selected": false,
+      "ingress_decision": "default_allow",
+      "egress_decision": "default_allow"
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/monitor-b",
+      "protocol": "TCP",
+      "dst_port": 48322,
+      "match_type": "default_allow",
+      "reason": "both directions were outside policy coverage, so Kubernetes default allow applies",
+      "ingress_selected": false,
+      "egress_selected": false,
+      "ingress_decision": "default_allow",
+      "egress_decision": "default_allow"
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/monitor-b",
+      "protocol": "TCP",
+      "dst_port": 48328,
+      "match_type": "default_allow",
+      "reason": "both directions were outside policy coverage, so Kubernetes default allow applies",
+      "ingress_selected": false,
+      "egress_selected": false,
+      "ingress_decision": "default_allow",
+      "egress_decision": "default_allow"
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/monitor-b",
+      "protocol": "TCP",
+      "dst_port": 48336,
+      "match_type": "default_allow",
+      "reason": "both directions were outside policy coverage, so Kubernetes default allow applies",
+      "ingress_selected": false,
+      "egress_selected": false,
+      "ingress_decision": "default_allow",
+      "egress_decision": "default_allow"
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/monitor-b",
+      "protocol": "TCP",
+      "dst_port": 48348,
+      "match_type": "default_allow",
+      "reason": "both directions were outside policy coverage, so Kubernetes default allow applies",
+      "ingress_selected": false,
+      "egress_selected": false,
+      "ingress_decision": "default_allow",
+      "egress_decision": "default_allow"
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/monitor-b",
+      "protocol": "TCP",
+      "dst_port": 48362,
+      "match_type": "default_allow",
+      "reason": "both directions were outside policy coverage, so Kubernetes default allow applies",
+      "ingress_selected": false,
+      "egress_selected": false,
+      "ingress_decision": "default_allow",
+      "egress_decision": "default_allow"
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/monitor-b",
+      "protocol": "TCP",
+      "dst_port": 48378,
+      "match_type": "default_allow",
+      "reason": "both directions were outside policy coverage, so Kubernetes default allow applies",
+      "ingress_selected": false,
+      "egress_selected": false,
+      "ingress_decision": "default_allow",
+      "egress_decision": "default_allow"
+    },
+    {
+      "src": "pod:team-a/api-a",
+      "dst": "pod:team-b/monitor-b",
+      "protocol": "TCP",
+      "dst_port": 48388,
+      "match_type": "default_allow",
+      "reason": "both directions were outside policy coverage, so Kubernetes default allow applies",
+      "ingress_selected": false,
+      "egress_selected": false,
+      "ingress_decision": "default_allow",
+      "egress_decision": "default_allow"
+    }
+  ],
+  "unmatched_observed": [],
+  "observed_dependency_records": [
+    "pod:team-a/api-a -> pod:team-b/monitor-b:35768/TCP",
+    "pod:team-a/api-a -> pod:team-b/monitor-b:35776/TCP",
+    "pod:team-a/api-a -> pod:team-b/monitor-b:35786/TCP",
+    "pod:team-a/api-a -> pod:team-b/monitor-b:35790/TCP",
+    "pod:team-a/api-a -> pod:team-b/monitor-b:35802/TCP",
+    "pod:team-a/api-a -> pod:team-b/monitor-b:35814/TCP",
+    "pod:team-a/api-a -> pod:team-b/monitor-b:35818/TCP",
+    "pod:team-a/api-a -> pod:team-b/monitor-b:35820/TCP",
+    "pod:team-a/api-a -> pod:team-b/monitor-b:40268/TCP",
+    "pod:team-a/api-a -> pod:team-b/monitor-b:40284/TCP",
+    "pod:team-a/api-a -> pod:team-b/monitor-b:40300/TCP",
+    "pod:team-a/api-a -> pod:team-b/monitor-b:40306/TCP",
+    "pod:team-a/api-a -> pod:team-b/monitor-b:40310/TCP",
+    "pod:team-a/api-a -> pod:team-b/monitor-b:40312/TCP",
+    "pod:team-a/api-a -> pod:team-b/monitor-b:40322/TCP",
+    "pod:team-a/api-a -> pod:team-b/monitor-b:40326/TCP",
+    "pod:team-a/api-a -> pod:team-b/monitor-b:40332/TCP",
+    "pod:team-a/api-a -> pod:team-b/monitor-b:40338/TCP",
+    "pod:team-a/api-a -> pod:team-b/monitor-b:48312/TCP",
+    "pod:team-a/api-a -> pod:team-b/monitor-b:48316/TCP",
+    "pod:team-a/api-a -> pod:team-b/monitor-b:48322/TCP",
+    "pod:team-a/api-a -> pod:team-b/monitor-b:48328/TCP",
+    "pod:team-a/api-a -> pod:team-b/monitor-b:48336/TCP",
+    "pod:team-a/api-a -> pod:team-b/monitor-b:48348/TCP",
+    "pod:team-a/api-a -> pod:team-b/monitor-b:48362/TCP",
+    "pod:team-a/api-a -> pod:team-b/monitor-b:48378/TCP",
+    "pod:team-a/api-a -> pod:team-b/monitor-b:48388/TCP",
+    "pod:team-b/monitor-b -> pod:team-a/api-a:8080/TCP"
+  ],
+  "unmatched_observed_dependency_records": [],
+  "parameters": {
+    "broad_peer_threshold": 0.5,
+    "broad_peer_min_size": 3,
+    "high_risk_peer_threshold": 0.34,
+    "high_risk_peer_min_size": 5
+  }
+}

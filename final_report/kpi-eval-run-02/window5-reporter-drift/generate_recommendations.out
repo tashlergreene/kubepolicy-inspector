@@ -1,0 +1,12 @@
+Recommendations total:         0
+High severity total:           0
+Medium severity total:         0
+Low severity total:            0
+Remove unused rule total:      0
+Tighten existing rule total:   0
+Tightened policy YAML total:   0
+Missing allow total:           0
+YAML documents total:          0
+
+Wrote recommendation bundle to ./kpi-eval-run-02/window5-reporter-drift/recommendations.json
+Wrote YAML bundle to           ./kpi-eval-run-02/window5-reporter-drift/recommended-policies.yaml

@@ -1,0 +1,24 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: traffic-a-to-b
+  namespace: kpi-test
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: traffic
+        image: curlimages/curl:8.5.0
+        command:
+        - sh
+        - -c
+        - |
+          set -e
+          echo "Curling b-svc..."
+          for i in $(seq 1 30); do
+            curl -sS http://b-svc.kpi-test.svc.cluster.local/ >/dev/null
+            sleep 1
+          done
+  backoffLimit: 0
+

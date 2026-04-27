@@ -1,0 +1,261 @@
+{
+  "schema_version": "kpi_recommendation_bundle.v3",
+  "summary": {
+    "recommendations_total": 6,
+    "high_severity_total": 0,
+    "medium_severity_total": 3,
+    "low_severity_total": 3,
+    "remove_unused_rule_total": 6,
+    "tighten_existing_rule_total": 0,
+    "tightened_policy_yaml_total": 0,
+    "missing_allow_total": 0,
+    "yaml_documents_total": 0
+  },
+  "inputs": {
+    "compare_graphs_used": "/mnt/c/Users/tashl/Documents/CS6727-Work/kube-policy-inspector/report5_demo/window_5/hit_counts.json",
+    "allowed_graph_used": "/mnt/c/Users/tashl/Documents/CS6727-Work/kube-policy-inspector/report5_demo/window_5/policy_allowed.json",
+    "aggregate_windows_used": "/mnt/c/Users/tashl/Documents/CS6727-Work/kube-policy-inspector/report5_demo/aggregated_windows.json"
+  },
+  "recommendations": [
+    {
+      "recommendation_id": "c4814a5dc178",
+      "type": "remove_unused_rule",
+      "title": "Remove unused egress rule team-a/allow-api-egress-for-normalizer:egress:0",
+      "severity": "medium",
+      "confidence": "low",
+      "action": "remove_rule",
+      "policy_namespace": "team-a",
+      "policy_name": "allow-api-egress-for-normalizer",
+      "rule_id": "team-a/allow-api-egress-for-normalizer:egress:0",
+      "direction": "Egress",
+      "rationale": "Rule team-a/allow-api-egress-for-normalizer:egress:0 had zero observed hits and appears unused in the current observation set.",
+      "evidence": {
+        "hit_count": 0,
+        "allowed_peers": [
+          "pod:kube-system/coredns-695cbbfcb9-nhqpp",
+          "pod:kube-system/helm-install-traefik-crd-msq7n",
+          "pod:kube-system/helm-install-traefik-spc7t",
+          "pod:kube-system/local-path-provisioner-546dfc6456-27xft",
+          "pod:kube-system/metrics-server-c8774f4f4-wzpcx",
+          "pod:kube-system/svclb-traefik-1742bec9-7gmcw",
+          "pod:kube-system/traefik-55db578d67-qqh5l",
+          "pod:team-a/api-a-7869666f45-pf47g",
+          "pod:team-a/client-a-9b46df998-g4wm2",
+          "pod:team-b/monitor-b-89bbd5b44-8smm6",
+          "pod:team-c/outsider-c-58c8876c68-hbthl"
+        ],
+        "observed_peers": [],
+        "allowed_ports": [
+          "6443/TCP"
+        ],
+        "observed_ports": [],
+        "findings": [
+          "unused_rule",
+          "unused_peer_scope",
+          "unused_port_scope",
+          "broad_scope_candidate",
+          "high_risk_broad_permission"
+        ]
+      },
+      "proposed_change": {
+        "operation": "remove_rule",
+        "source_rule_key": "team-a/allow-api-egress-for-normalizer:egress:0",
+        "source_rule_index": 0
+      },
+      "yaml_preview": null
+    },
+    {
+      "recommendation_id": "21d13d75f881",
+      "type": "remove_unused_rule",
+      "title": "Remove unused egress rule team-a/allow-api-egress-for-normalizer:egress:1",
+      "severity": "medium",
+      "confidence": "low",
+      "action": "remove_rule",
+      "policy_namespace": "team-a",
+      "policy_name": "allow-api-egress-for-normalizer",
+      "rule_id": "team-a/allow-api-egress-for-normalizer:egress:1",
+      "direction": "Egress",
+      "rationale": "Rule team-a/allow-api-egress-for-normalizer:egress:1 had zero observed hits and appears unused in the current observation set.",
+      "evidence": {
+        "hit_count": 0,
+        "allowed_peers": [
+          "pod:kube-system/coredns-695cbbfcb9-nhqpp",
+          "pod:kube-system/helm-install-traefik-crd-msq7n",
+          "pod:kube-system/helm-install-traefik-spc7t",
+          "pod:kube-system/local-path-provisioner-546dfc6456-27xft",
+          "pod:kube-system/metrics-server-c8774f4f4-wzpcx",
+          "pod:kube-system/svclb-traefik-1742bec9-7gmcw",
+          "pod:kube-system/traefik-55db578d67-qqh5l"
+        ],
+        "observed_peers": [],
+        "allowed_ports": [
+          "53/TCP",
+          "53/UDP"
+        ],
+        "observed_ports": [],
+        "findings": [
+          "unused_rule",
+          "unused_peer_scope",
+          "unused_port_scope",
+          "broad_scope_candidate",
+          "high_risk_broad_permission"
+        ]
+      },
+      "proposed_change": {
+        "operation": "remove_rule",
+        "source_rule_key": "team-a/allow-api-egress-for-normalizer:egress:1",
+        "source_rule_index": 1
+      },
+      "yaml_preview": null
+    },
+    {
+      "recommendation_id": "21e7a9d1c4ac",
+      "type": "remove_unused_rule",
+      "title": "Remove unused egress rule team-a/allow-client-egress:egress:1",
+      "severity": "medium",
+      "confidence": "low",
+      "action": "remove_rule",
+      "policy_namespace": "team-a",
+      "policy_name": "allow-client-egress",
+      "rule_id": "team-a/allow-client-egress:egress:1",
+      "direction": "Egress",
+      "rationale": "Rule team-a/allow-client-egress:egress:1 had zero observed hits and appears unused in the current observation set.",
+      "evidence": {
+        "hit_count": 0,
+        "allowed_peers": [
+          "pod:kube-system/coredns-695cbbfcb9-nhqpp",
+          "pod:kube-system/helm-install-traefik-crd-msq7n",
+          "pod:kube-system/helm-install-traefik-spc7t",
+          "pod:kube-system/local-path-provisioner-546dfc6456-27xft",
+          "pod:kube-system/metrics-server-c8774f4f4-wzpcx",
+          "pod:kube-system/svclb-traefik-1742bec9-7gmcw",
+          "pod:kube-system/traefik-55db578d67-qqh5l"
+        ],
+        "observed_peers": [],
+        "allowed_ports": [
+          "53/TCP",
+          "53/UDP"
+        ],
+        "observed_ports": [],
+        "findings": [
+          "unused_rule",
+          "unused_peer_scope",
+          "unused_port_scope",
+          "broad_scope_candidate",
+          "high_risk_broad_permission"
+        ]
+      },
+      "proposed_change": {
+        "operation": "remove_rule",
+        "source_rule_key": "team-a/allow-client-egress:egress:1",
+        "source_rule_index": 1
+      },
+      "yaml_preview": null
+    },
+    {
+      "recommendation_id": "00f836bfb914",
+      "type": "remove_unused_rule",
+      "title": "Remove unused ingress rule team-a/allow-api-ingress:ingress:0",
+      "severity": "low",
+      "confidence": "medium",
+      "action": "remove_rule",
+      "policy_namespace": "team-a",
+      "policy_name": "allow-api-ingress",
+      "rule_id": "team-a/allow-api-ingress:ingress:0",
+      "direction": "Ingress",
+      "rationale": "Rule team-a/allow-api-ingress:ingress:0 had zero observed hits and appears unused in the current observation set.",
+      "evidence": {
+        "hit_count": 0,
+        "allowed_peers": [
+          "pod:team-a/client-a-9b46df998-g4wm2"
+        ],
+        "observed_peers": [],
+        "allowed_ports": [
+          "8080/TCP"
+        ],
+        "observed_ports": [],
+        "findings": [
+          "unused_rule",
+          "unused_peer_scope",
+          "unused_port_scope"
+        ]
+      },
+      "proposed_change": {
+        "operation": "remove_rule",
+        "source_rule_key": "team-a/allow-api-ingress:ingress:0",
+        "source_rule_index": 0
+      },
+      "yaml_preview": null
+    },
+    {
+      "recommendation_id": "5db451e0233c",
+      "type": "remove_unused_rule",
+      "title": "Remove unused ingress rule team-a/allow-api-ingress:ingress:1",
+      "severity": "low",
+      "confidence": "medium",
+      "action": "remove_rule",
+      "policy_namespace": "team-a",
+      "policy_name": "allow-api-ingress",
+      "rule_id": "team-a/allow-api-ingress:ingress:1",
+      "direction": "Ingress",
+      "rationale": "Rule team-a/allow-api-ingress:ingress:1 had zero observed hits and appears unused in the current observation set.",
+      "evidence": {
+        "hit_count": 0,
+        "allowed_peers": [
+          "pod:team-b/monitor-b-89bbd5b44-8smm6"
+        ],
+        "observed_peers": [],
+        "allowed_ports": [
+          "8080/TCP"
+        ],
+        "observed_ports": [],
+        "findings": [
+          "unused_rule",
+          "unused_peer_scope",
+          "unused_port_scope"
+        ]
+      },
+      "proposed_change": {
+        "operation": "remove_rule",
+        "source_rule_key": "team-a/allow-api-ingress:ingress:1",
+        "source_rule_index": 1
+      },
+      "yaml_preview": null
+    },
+    {
+      "recommendation_id": "2e2294ee034d",
+      "type": "remove_unused_rule",
+      "title": "Remove unused egress rule team-a/allow-client-egress:egress:0",
+      "severity": "low",
+      "confidence": "medium",
+      "action": "remove_rule",
+      "policy_namespace": "team-a",
+      "policy_name": "allow-client-egress",
+      "rule_id": "team-a/allow-client-egress:egress:0",
+      "direction": "Egress",
+      "rationale": "Rule team-a/allow-client-egress:egress:0 had zero observed hits and appears unused in the current observation set.",
+      "evidence": {
+        "hit_count": 0,
+        "allowed_peers": [
+          "pod:team-a/api-a-7869666f45-pf47g"
+        ],
+        "observed_peers": [],
+        "allowed_ports": [
+          "8080/TCP"
+        ],
+        "observed_ports": [],
+        "findings": [
+          "unused_rule",
+          "unused_peer_scope",
+          "unused_port_scope"
+        ]
+      },
+      "proposed_change": {
+        "operation": "remove_rule",
+        "source_rule_key": "team-a/allow-client-egress:egress:0",
+        "source_rule_index": 0
+      },
+      "yaml_preview": null
+    }
+  ]
+}

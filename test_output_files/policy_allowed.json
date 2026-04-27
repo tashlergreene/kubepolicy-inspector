@@ -1,0 +1,11 @@
+{
+  "schema_version": "policy_allowed_graph.v1",
+  "edges": [
+    {
+      "src": "pod:kpi-test/a-5b87c778fc-s67mf",
+      "dst": "pod:kpi-test/b-75f5fbd698-tgzrz",
+      "protocol": "TCP",
+      "dst_port": 8080
+    }
+  ]
+}

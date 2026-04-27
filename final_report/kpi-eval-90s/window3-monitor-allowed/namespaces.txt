@@ -1,0 +1,9 @@
+NAME              STATUS   AGE
+default           Active   67d
+kube-node-lease   Active   67d
+kube-public       Active   67d
+kube-system       Active   67d
+team-a            Active   9m12s
+team-b            Active   9m12s
+team-c            Active   9m12s
+team-d            Active   9m12s

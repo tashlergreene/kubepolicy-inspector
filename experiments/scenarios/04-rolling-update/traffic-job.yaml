@@ -1,0 +1,15 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: traffic-roll
+  namespace: kpi-test
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: traffic
+        image: curlimages/curl:8.5.0
+        command: ["sh","-c","for i in $(seq 1 240); do curl -sS http://b-svc/ >/dev/null || true; sleep 1; done"]
+  backoffLimit: 0
+

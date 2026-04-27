@@ -1,0 +1,42 @@
+[
+  {
+    "window": "window1-client-baseline",
+    "status": "review",
+    "notes": "client-a should match explicit allow-client-egress and allow-api-ingress rules",
+    "matched_by_explicit_rule": 1,
+    "matched_by_default_allow": 0,
+    "unmatched_observed_edges": 56
+  },
+  {
+    "window": "window2-quiet",
+    "status": "pass",
+    "notes": "quiet window should have no meaningful traffic matches from demo clients",
+    "matched_by_explicit_rule": 0,
+    "matched_by_default_allow": 0,
+    "unmatched_observed_edges": 0
+  },
+  {
+    "window": "window3-monitor-allowed",
+    "status": "pass",
+    "notes": "monitor-b should hit broad shared ingress rule",
+    "matched_by_explicit_rule": 1,
+    "matched_by_default_allow": 52,
+    "unmatched_observed_edges": 0
+  },
+  {
+    "window": "window4-batch-missing",
+    "status": "pass",
+    "notes": "api-a to batch-d should appear as unmatched or missing-allow style dependency",
+    "matched_by_explicit_rule": 0,
+    "matched_by_default_allow": 1,
+    "unmatched_observed_edges": 30
+  },
+  {
+    "window": "window5-reporter-drift",
+    "status": "pass",
+    "notes": "reporter-b should appear as a new dependency and outsider-c should remain denied if observed",
+    "matched_by_explicit_rule": 1,
+    "matched_by_default_allow": 52,
+    "unmatched_observed_edges": 0
+  }
+]

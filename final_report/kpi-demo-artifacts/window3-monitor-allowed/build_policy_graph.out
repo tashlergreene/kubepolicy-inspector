@@ -1,0 +1,4 @@
+Processing 3 NetworkPolicies from manifest
+Wrote 1 policy-allowed edges to /mnt/c/Users/tashl/Documents/CS6727-Work/kube-policy-inspector/final_report/kpi-demo-artifacts/window3-monitor-allowed/policy-graph.json
+Ingress-selected workloads: 1
+Egress-selected workloads: 0

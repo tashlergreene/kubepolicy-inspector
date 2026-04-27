@@ -1,0 +1,406 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: team-a
+  labels:
+    kubernetes.io/metadata.name: team-a
+    access-group: local
+    project: kpi-demo
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: team-b
+  labels:
+    kubernetes.io/metadata.name: team-b
+    access-group: shared
+    project: kpi-demo
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: team-c
+  labels:
+    kubernetes.io/metadata.name: team-c
+    access-group: isolated
+    project: kpi-demo
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: team-d
+  labels:
+    kubernetes.io/metadata.name: team-d
+    access-group: batch
+    project: kpi-demo
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-a
+  namespace: team-a
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api-a
+      app.kubernetes.io/name: api-a
+      role: api
+  template:
+    metadata:
+      labels:
+        app: api-a
+        app.kubernetes.io/name: api-a
+        role: api
+    spec:
+      serviceAccountName: kpi-normalizer
+      volumes:
+        - name: flow-data
+          emptyDir: {}
+      initContainers:
+        - name: init-flow-dirs
+          image: busybox:1.36
+          command: ["sh", "-c"]
+          args:
+            - |
+              mkdir -p /data/raw /data/normalized
+              echo "idle" > /data/probe-mode
+              chmod -R 777 /data
+          volumeMounts:
+            - name: flow-data
+              mountPath: /data
+      containers:
+        - name: api
+          image: hashicorp/http-echo:1.0
+          args: ["-listen=:8080", "-text=hello-from-api-a"]
+          ports:
+            - containerPort: 8080
+
+        - name: probe
+          image: curlimages/curl:8.5.0
+          command: ["sh", "-c"]
+          args:
+            - |
+              echo "[probe] starting loop"
+              while true; do
+                MODE="$(cat /data/probe-mode 2>/dev/null || echo idle)"
+                case "$MODE" in
+                  batch-missing)
+                    curl -fsS --max-time 2 http://batch-d-direct.team-d.svc.cluster.local:8080/ >/dev/null \
+                      && echo "probe batch-d ok" || echo "probe batch-d fail"
+                    ;;
+                  *)
+                    sleep 2
+                    ;;
+                esac
+                sleep 2
+              done
+          volumeMounts:
+            - name: flow-data
+              mountPath: /data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-a-svc
+  namespace: team-a
+spec:
+  selector:
+    app: api-a
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-a-direct
+  namespace: team-a
+spec:
+  clusterIP: None
+  selector:
+    app: api-a
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: client-a
+  namespace: team-a
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: client-a
+      app.kubernetes.io/name: client-a
+      role: client
+  template:
+    metadata:
+      labels:
+        app: client-a
+        app.kubernetes.io/name: client-a
+        role: client
+    spec:
+      containers:
+        - name: client
+          image: curlimages/curl:8.5.0
+          command: ["sh", "-c"]
+          args:
+            - |
+              echo "team-a client starting"
+              sleep 10
+              while true; do
+                curl -fsS --max-time 2 http://api-a-direct.team-a.svc.cluster.local:8080/ >/dev/null \
+                  && echo "client-a ok" || echo "client-a fail"
+                sleep 1
+              done
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: monitor-b
+  namespace: team-b
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: monitor-b
+      app.kubernetes.io/name: monitor-b
+      role: monitor
+  template:
+    metadata:
+      labels:
+        app: monitor-b
+        app.kubernetes.io/name: monitor-b
+        role: monitor
+    spec:
+      containers:
+        - name: monitor
+          image: curlimages/curl:8.5.0
+          command: ["sh", "-c"]
+          args:
+            - |
+              echo "team-b monitor starting"
+              sleep 10
+              while true; do
+                curl -fsS --max-time 2 http://api-a-direct.team-a.svc.cluster.local:8080/ >/dev/null \
+                  && echo "monitor-b ok" || echo "monitor-b fail"
+                sleep 1
+              done
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reporter-b
+  namespace: team-b
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: reporter-b
+      app.kubernetes.io/name: reporter-b
+      role: reporter
+  template:
+    metadata:
+      labels:
+        app: reporter-b
+        app.kubernetes.io/name: reporter-b
+        role: reporter
+    spec:
+      containers:
+        - name: reporter
+          image: curlimages/curl:8.5.0
+          command: ["sh", "-c"]
+          args:
+            - |
+              echo "team-b reporter starting"
+              sleep 10
+              while true; do
+                curl -fsS --max-time 2 http://api-a-direct.team-a.svc.cluster.local:8080/ >/dev/null \
+                  && echo "reporter-b ok" || echo "reporter-b fail"
+                sleep 1
+              done
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: outsider-c
+  namespace: team-c
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: outsider-c
+      app.kubernetes.io/name: outsider-c
+      role: outsider
+  template:
+    metadata:
+      labels:
+        app: outsider-c
+        app.kubernetes.io/name: outsider-c
+        role: outsider
+    spec:
+      containers:
+        - name: outsider
+          image: curlimages/curl:8.5.0
+          command: ["sh", "-c"]
+          args:
+            - |
+              echo "team-c outsider starting"
+              sleep 10
+              while true; do
+                curl -sS --max-time 2 http://api-a-direct.team-a.svc.cluster.local:8080/ >/dev/null \
+                  && echo "outsider unexpected success" || echo "outsider denied"
+                sleep 2
+              done
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: batch-d
+  namespace: team-d
+spec:
+  replicas: 0
+  selector:
+    matchLabels:
+      app: batch-d
+      app.kubernetes.io/name: batch-d
+      role: batch
+  template:
+    metadata:
+      labels:
+        app: batch-d
+        app.kubernetes.io/name: batch-d
+        role: batch
+    spec:
+      containers:
+        - name: batch
+          image: hashicorp/http-echo:1.0
+          args: ["-listen=:8080", "-text=hello-from-batch-d"]
+          ports:
+            - containerPort: 8080
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: batch-d-svc
+  namespace: team-d
+spec:
+  selector:
+    app: batch-d
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: batch-d-direct
+  namespace: team-d
+spec:
+  clusterIP: None
+  selector:
+    app: batch-d
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-team-a-ingress
+  namespace: team-a
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-api-ingress
+  namespace: team-a
+spec:
+  podSelector:
+    matchLabels:
+      role: api
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              access-group: shared
+      ports:
+        - protocol: TCP
+          port: 8080
+    - from:
+        - podSelector:
+            matchLabels:
+              role: client
+      ports:
+        - protocol: TCP
+          port: 8080
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              access-group: shared
+          podSelector:
+            matchLabels:
+              role: debug
+      ports:
+        - protocol: TCP
+          port: 8080
+
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-client-egress
+  namespace: team-a
+spec:
+  podSelector:
+    matchLabels:
+      role: client
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              role: api
+      ports:
+        - protocol: TCP
+          port: 8080
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              access-group: shared
+      ports:
+        - protocol: TCP
+          port: 8080
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

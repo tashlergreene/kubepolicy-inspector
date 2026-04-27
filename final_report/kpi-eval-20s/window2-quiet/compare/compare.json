@@ -1,0 +1,39 @@
+{
+  "summary": {
+    "observed_edges": 0,
+    "allowed_edges": 0,
+    "matched_observed_edges": 0,
+    "matched_by_explicit_rule": 0,
+    "matched_by_default_allow": 0,
+    "unmatched_observed_edges": 0,
+    "rules_total": 0,
+    "rules_with_hits": 0,
+    "rules_without_hits": 0,
+    "unused_rules_total": 0,
+    "partially_over_permissive_rules_total": 0,
+    "broad_scope_candidates_total": 0,
+    "high_risk_broad_permissions_total": 0
+  },
+  "default_semantics": {
+    "ingress_selected_workloads": [
+      "pod:team-a/api-a"
+    ],
+    "egress_selected_workloads": []
+  },
+  "rule_hits": [],
+  "edge_hits": [],
+  "unused_rules": [],
+  "partially_over_permissive_rules": [],
+  "broad_scope_candidates": [],
+  "high_risk_broad_permissions": [],
+  "semantically_allowed_default": [],
+  "unmatched_observed": [],
+  "observed_dependency_records": [],
+  "unmatched_observed_dependency_records": [],
+  "parameters": {
+    "broad_peer_threshold": 0.5,
+    "broad_peer_min_size": 3,
+    "high_risk_peer_threshold": 0.34,
+    "high_risk_peer_min_size": 5
+  }
+}

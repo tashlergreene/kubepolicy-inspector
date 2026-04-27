@@ -1,0 +1,3 @@
+kubectl scale deployment client-a -n team-a --replicas=1
+kubectl scale deployment monitor-b -n team-b --replicas=0
+kubectl scale deployment outsider-c -n team-c --replicas=0

@@ -1,0 +1,168 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: kpi-test
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: kpi-normalizer
+  namespace: kpi-test
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: kpi-normalizer-read
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "services", "endpoints", "namespaces"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["discovery.k8s.io"]
+    resources: ["endpointslices"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: kpi-normalizer-read-binding
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: kpi-normalizer-read
+subjects:
+  - kind: ServiceAccount
+    name: kpi-normalizer
+    namespace: kpi-test
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: a
+  namespace: kpi-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: a
+  template:
+    metadata:
+      labels:
+        app: a
+    spec:
+      containers:
+      - name: a
+        image: curlimages/curl:8.5.0
+        command: ["sh","-c"]
+        args: ["sleep 360000"]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: b
+  namespace: kpi-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: b
+  template:
+    metadata:
+      labels:
+        app: b
+    spec:
+      serviceAccountName: kpi-normalizer
+      volumes:
+      - name: flow-data
+        emptyDir: {}
+
+      containers:
+      - name: b
+        image: hashicorp/http-echo:1.0
+        args: ["-listen=:8080", "-text=hello-from-b"]
+        ports:
+        - containerPort: 8080
+
+      - name: collector
+        image: kpi-collector:dev
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: KPI_OUT
+          value: /data/raw/flows.ndjson
+        - name: KPI_TSHARK_IFACE
+          value: any 
+        - name: KPI_CAPTURE_FILTER
+          value: "tcp or udp and not port 53"
+        volumeMounts:
+        - name: flow-data
+          mountPath: /data
+        securityContext:
+          runAsUser: 0
+          allowPrivilegeEscalation: false
+          capabilities:
+            add: ["NET_ADMIN","NET_RAW"]
+
+      - name: normalizer
+        image: kpi-collector:dev
+        imagePullPolicy: IfNotPresent
+        command: ["sh","-c"]
+        args:
+          - |
+            mkdir -p /data/raw /data/normalized;
+            echo "[normalizer] starting loop...";
+            while true; do
+              if [ -f /data/raw/flows.ndjson ]; then
+                /app/normalize_flows.py --in /data/raw/flows.ndjson --out /data/normalized/flows.ndjson --refresh-seconds ${KPI_REFRESH_SECONDS:-10} || true
+              fi
+              sleep 5
+            done
+        env:
+        - name: KPI_REFRESH_SECONDS
+          value: "5"
+        volumeMounts:
+        - name: flow-data
+          mountPath: /data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: b-svc
+  namespace: kpi-test
+spec:
+  selector:
+    app: b
+  ports:
+  - name: http
+    port: 80
+    targetPort: 8080
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: traffic-a-to-b
+  namespace: kpi-test
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: traffic
+        image: curlimages/curl:8.5.0
+        command: ["sh","-c"]
+        args:
+          - |
+            echo "Waiting for b-svc...";
+            for i in $(seq 1 60); do
+              if curl -fsS --max-time 1 http://b-svc/ >/dev/null 2>&1; then
+                echo "b-svc reachable"
+                break
+              fi
+              sleep 1
+            done
+
+            echo "Hitting b-svc 50 times..."
+            for i in $(seq 1 50); do
+              curl -fsS --max-time 2 http://b-svc/ >/dev/null
+              sleep 0.1
+            done
+            echo "done"

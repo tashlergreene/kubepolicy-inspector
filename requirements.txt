@@ -1,0 +1,19 @@
+certifi==2026.1.4
+charset-normalizer==3.4.4
+durationpy==0.10
+idna==3.11
+iniconfig==2.3.0
+-e git+https://github.com/tashlergreene/kube-policy-inspector.git@f6cfa9ecd17434dadccef5b210c4b58e5fd93935#egg=kube_policy_inspector
+kubernetes==35.0.0
+oauthlib==3.3.1
+packaging==26.0
+pluggy==1.6.0
+Pygments==2.19.2
+pytest==9.0.2
+python-dateutil==2.9.0.post0
+PyYAML==6.0.3
+requests==2.32.5
+requests-oauthlib==2.0.0
+six==1.17.0
+urllib3==2.6.3
+websocket-client==1.9.0

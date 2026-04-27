@@ -1,0 +1,76 @@
+Applying environment YAML
+namespace/team-a created
+namespace/team-b created
+namespace/team-c created
+namespace/team-d created
+serviceaccount/kpi-normalizer created
+clusterrole.rbac.authorization.k8s.io/kpi-normalizer-read-demo created
+clusterrolebinding.rbac.authorization.k8s.io/kpi-normalizer-read-demo-binding created
+deployment.apps/api-a created
+service/api-a-svc created
+service/api-a-direct created
+deployment.apps/client-a created
+deployment.apps/monitor-b created
+deployment.apps/reporter-b created
+deployment.apps/outsider-c created
+deployment.apps/batch-d created
+service/batch-d-svc created
+service/batch-d-direct created
+networkpolicy.networking.k8s.io/default-deny-team-a-ingress created
+networkpolicy.networking.k8s.io/allow-api-ingress created
+networkpolicy.networking.k8s.io/allow-client-egress created
+Waiting for deployment "api-a" rollout to finish: 0 of 1 updated replicas are available...
+deployment "api-a" successfully rolled out
+pod/api-a-68d7f7f845-2dmfj condition met
+Running 5 capture windows
+===== window1-client-baseline =====
+deployment.apps/client-a condition met
+deployment.apps/monitor-b condition met
+deployment.apps/reporter-b condition met
+deployment.apps/batch-d condition met
+deployment.apps/outsider-c condition met
+waiting 15s for traffic generators to settle
+capturing 45s of traffic
+===== window2-quiet =====
+deployment.apps/client-a condition met
+deployment.apps/monitor-b condition met
+deployment.apps/reporter-b condition met
+deployment.apps/batch-d condition met
+deployment.apps/outsider-c condition met
+waiting 15s for traffic generators to settle
+capturing 45s of traffic
+===== window3-monitor-allowed =====
+deployment.apps/client-a condition met
+deployment.apps/monitor-b condition met
+deployment.apps/reporter-b condition met
+deployment.apps/batch-d condition met
+deployment.apps/outsider-c condition met
+waiting 15s for traffic generators to settle
+capturing 45s of traffic
+===== window4-batch-missing =====
+deployment.apps/client-a condition met
+deployment.apps/monitor-b condition met
+deployment.apps/reporter-b condition met
+deployment.apps/batch-d condition met
+deployment.apps/outsider-c condition met
+waiting 15s for traffic generators to settle
+capturing 45s of traffic
+===== window5-reporter-drift =====
+deployment.apps/client-a condition met
+deployment.apps/monitor-b condition met
+deployment.apps/reporter-b condition met
+deployment.apps/batch-d condition met
+deployment.apps/outsider-c condition met
+waiting 15s for traffic generators to settle
+capturing 45s of traffic
+Aggregating window compare outputs
+Wrote acceptance report to /mnt/c/Users/tashl/Documents/CS6727-Work/kube-policy-inspector/final_report/kpi-demo-artifacts/validation/acceptance-report.json
+
+Artifacts written to: /mnt/c/Users/tashl/Documents/CS6727-Work/kube-policy-inspector/final_report/kpi-demo-artifacts
+Acceptance report: /mnt/c/Users/tashl/Documents/CS6727-Work/kube-policy-inspector/final_report/kpi-demo-artifacts/validation/acceptance-report.md
+Demo intent:
+  window1 = used client rule + extra unused shared-scope egress
+  window2 = quiet / currently unused
+  window3 = broad shared ingress used by monitor
+  window4 = direct pod-to-pod observed dependency from api-a to batch-d
+  window5 = reporter appears as a new dependency; outsider remains denied

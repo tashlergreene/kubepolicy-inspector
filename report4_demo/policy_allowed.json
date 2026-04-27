@@ -1,0 +1,251 @@
+{
+  "schema_version": "policy_allowed_graph.v1",
+  "edges": [
+    {
+      "src": "pod:team-a/client-a-9b46df998-sfhrd",
+      "dst": "pod:team-a/api-a-7869666f45-rnj4h",
+      "protocol": "TCP",
+      "dst_port": 8080
+    },
+    {
+      "src": "pod:team-b/monitor-b-89bbd5b44-rftzs",
+      "dst": "pod:team-a/api-a-7869666f45-rnj4h",
+      "protocol": "TCP",
+      "dst_port": 8080
+    },
+    {
+      "src": "pod:team-a/client-a-9b46df998-sfhrd",
+      "dst": "pod:kube-system/coredns-695cbbfcb9-nhqpp",
+      "protocol": "UDP",
+      "dst_port": 53
+    },
+    {
+      "src": "pod:team-a/client-a-9b46df998-sfhrd",
+      "dst": "pod:kube-system/coredns-695cbbfcb9-nhqpp",
+      "protocol": "TCP",
+      "dst_port": 53
+    },
+    {
+      "src": "pod:team-a/client-a-9b46df998-sfhrd",
+      "dst": "pod:kube-system/helm-install-traefik-crd-msq7n",
+      "protocol": "UDP",
+      "dst_port": 53
+    },
+    {
+      "src": "pod:team-a/client-a-9b46df998-sfhrd",
+      "dst": "pod:kube-system/helm-install-traefik-crd-msq7n",
+      "protocol": "TCP",
+      "dst_port": 53
+    },
+    {
+      "src": "pod:team-a/client-a-9b46df998-sfhrd",
+      "dst": "pod:kube-system/helm-install-traefik-spc7t",
+      "protocol": "UDP",
+      "dst_port": 53
+    },
+    {
+      "src": "pod:team-a/client-a-9b46df998-sfhrd",
+      "dst": "pod:kube-system/helm-install-traefik-spc7t",
+      "protocol": "TCP",
+      "dst_port": 53
+    },
+    {
+      "src": "pod:team-a/client-a-9b46df998-sfhrd",
+      "dst": "pod:kube-system/local-path-provisioner-546dfc6456-27xft",
+      "protocol": "UDP",
+      "dst_port": 53
+    },
+    {
+      "src": "pod:team-a/client-a-9b46df998-sfhrd",
+      "dst": "pod:kube-system/local-path-provisioner-546dfc6456-27xft",
+      "protocol": "TCP",
+      "dst_port": 53
+    },
+    {
+      "src": "pod:team-a/client-a-9b46df998-sfhrd",
+      "dst": "pod:kube-system/metrics-server-c8774f4f4-wzpcx",
+      "protocol": "UDP",
+      "dst_port": 53
+    },
+    {
+      "src": "pod:team-a/client-a-9b46df998-sfhrd",
+      "dst": "pod:kube-system/metrics-server-c8774f4f4-wzpcx",
+      "protocol": "TCP",
+      "dst_port": 53
+    },
+    {
+      "src": "pod:team-a/client-a-9b46df998-sfhrd",
+      "dst": "pod:kube-system/svclb-traefik-1742bec9-7gmcw",
+      "protocol": "UDP",
+      "dst_port": 53
+    },
+    {
+      "src": "pod:team-a/client-a-9b46df998-sfhrd",
+      "dst": "pod:kube-system/svclb-traefik-1742bec9-7gmcw",
+      "protocol": "TCP",
+      "dst_port": 53
+    },
+    {
+      "src": "pod:team-a/client-a-9b46df998-sfhrd",
+      "dst": "pod:kube-system/traefik-55db578d67-qqh5l",
+      "protocol": "UDP",
+      "dst_port": 53
+    },
+    {
+      "src": "pod:team-a/client-a-9b46df998-sfhrd",
+      "dst": "pod:kube-system/traefik-55db578d67-qqh5l",
+      "protocol": "TCP",
+      "dst_port": 53
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-rnj4h",
+      "dst": "pod:kube-system/coredns-695cbbfcb9-nhqpp",
+      "protocol": "TCP",
+      "dst_port": 6443
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-rnj4h",
+      "dst": "pod:kube-system/helm-install-traefik-crd-msq7n",
+      "protocol": "TCP",
+      "dst_port": 6443
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-rnj4h",
+      "dst": "pod:kube-system/helm-install-traefik-spc7t",
+      "protocol": "TCP",
+      "dst_port": 6443
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-rnj4h",
+      "dst": "pod:kube-system/local-path-provisioner-546dfc6456-27xft",
+      "protocol": "TCP",
+      "dst_port": 6443
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-rnj4h",
+      "dst": "pod:kube-system/metrics-server-c8774f4f4-wzpcx",
+      "protocol": "TCP",
+      "dst_port": 6443
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-rnj4h",
+      "dst": "pod:kube-system/svclb-traefik-1742bec9-7gmcw",
+      "protocol": "TCP",
+      "dst_port": 6443
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-rnj4h",
+      "dst": "pod:kube-system/traefik-55db578d67-qqh5l",
+      "protocol": "TCP",
+      "dst_port": 6443
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-rnj4h",
+      "dst": "pod:team-a/api-a-7869666f45-rnj4h",
+      "protocol": "TCP",
+      "dst_port": 6443
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-rnj4h",
+      "dst": "pod:team-a/client-a-9b46df998-sfhrd",
+      "protocol": "TCP",
+      "dst_port": 6443
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-rnj4h",
+      "dst": "pod:team-b/monitor-b-89bbd5b44-rftzs",
+      "protocol": "TCP",
+      "dst_port": 6443
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-rnj4h",
+      "dst": "pod:team-c/outsider-c-58c8876c68-mp6f8",
+      "protocol": "TCP",
+      "dst_port": 6443
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-rnj4h",
+      "dst": "pod:kube-system/coredns-695cbbfcb9-nhqpp",
+      "protocol": "UDP",
+      "dst_port": 53
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-rnj4h",
+      "dst": "pod:kube-system/coredns-695cbbfcb9-nhqpp",
+      "protocol": "TCP",
+      "dst_port": 53
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-rnj4h",
+      "dst": "pod:kube-system/helm-install-traefik-crd-msq7n",
+      "protocol": "UDP",
+      "dst_port": 53
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-rnj4h",
+      "dst": "pod:kube-system/helm-install-traefik-crd-msq7n",
+      "protocol": "TCP",
+      "dst_port": 53
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-rnj4h",
+      "dst": "pod:kube-system/helm-install-traefik-spc7t",
+      "protocol": "UDP",
+      "dst_port": 53
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-rnj4h",
+      "dst": "pod:kube-system/helm-install-traefik-spc7t",
+      "protocol": "TCP",
+      "dst_port": 53
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-rnj4h",
+      "dst": "pod:kube-system/local-path-provisioner-546dfc6456-27xft",
+      "protocol": "UDP",
+      "dst_port": 53
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-rnj4h",
+      "dst": "pod:kube-system/local-path-provisioner-546dfc6456-27xft",
+      "protocol": "TCP",
+      "dst_port": 53
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-rnj4h",
+      "dst": "pod:kube-system/metrics-server-c8774f4f4-wzpcx",
+      "protocol": "UDP",
+      "dst_port": 53
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-rnj4h",
+      "dst": "pod:kube-system/metrics-server-c8774f4f4-wzpcx",
+      "protocol": "TCP",
+      "dst_port": 53
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-rnj4h",
+      "dst": "pod:kube-system/svclb-traefik-1742bec9-7gmcw",
+      "protocol": "UDP",
+      "dst_port": 53
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-rnj4h",
+      "dst": "pod:kube-system/svclb-traefik-1742bec9-7gmcw",
+      "protocol": "TCP",
+      "dst_port": 53
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-rnj4h",
+      "dst": "pod:kube-system/traefik-55db578d67-qqh5l",
+      "protocol": "UDP",
+      "dst_port": 53
+    },
+    {
+      "src": "pod:team-a/api-a-7869666f45-rnj4h",
+      "dst": "pod:kube-system/traefik-55db578d67-qqh5l",
+      "protocol": "TCP",
+      "dst_port": 53
+    }
+  ]
+}

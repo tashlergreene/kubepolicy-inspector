@@ -1,0 +1,14 @@
+Observed edges:                        54
+Allowed edges:                         0
+Matched observed edges:                1
+Matched by explicit rule:              0
+Matched by default allow:              1
+Unmatched observed edges:              53
+Rules total:                           0
+Rules with hits:                       0
+Rules without hits:                    0
+Partially over-permissive rules total: 0
+Broad scope candidates total:          0
+High-risk broad permissions total:     0
+
+Wrote hit-count summary to ./kpi-eval-90s/window4-batch-missing/compare/compare.json

@@ -1,0 +1,4 @@
+Processing 3 NetworkPolicies from manifest
+Wrote 0 policy-allowed edges to ./kpi-eval-run-02/window2-quiet/policy-graph.json
+Ingress-selected workloads: 1
+Egress-selected workloads: 0

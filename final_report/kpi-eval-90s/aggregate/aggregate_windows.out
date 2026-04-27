@@ -1,0 +1,35 @@
+Windows processed:                      5
+Rules total:                            4
+Ingress rules total:                    2
+Egress rules total:                     2
+Dead rule candidates total:             1
+Dead high-confidence candidates total:  0
+Dead low-confidence candidates total:   1
+Currently unused rules total:           3
+Consistently used rules total:          1
+Intermittently used rules total:        0
+Previously used now unused total:       2
+Partially over-permissive rules total:  0
+Broad scope candidates total:           1
+High-risk broad permissions total:      1
+Rules with drift total:                 3
+Security-relevant drift rules total:    0
+Review-required drift rules total:      3
+Likely benign drift rules total:        0
+Global drift detected:                  True
+Global drift classification:            review_required
+
+Global drift summary:
+  Latest window: window5-reporter-drift
+  New observed dependencies: 100
+  Persistently missing dependencies: 197
+  New unexpected dependencies: 0
+  Explanation: Global drift is classified as review_required because 100 new observed dependency/dependencies appeared in the latest window; 197 dependency/dependencies disappeared for the configured trailing threshold; the overall dependency set changed materially (Jaccard=0.00).
+
+High-risk broad permissions:
+  team-a/allow-client-egress:egress:2 (direction=Egress, windows=1, peer_usage_ratio=0.0, port_usage_ratio=0.0, reasons=['broad_scope_with_zero_observed_use', 'multiple_protocols', 'namespace_selector_all_pods', 'narrow_observed_usage_relative_to_broad_peer_scope', 'narrow_observed_usage_relative_to_broad_port_scope', 'resolves_to_many_pods'])
+
+Security-relevant drift rules:
+  None
+
+Wrote aggregated output to ./kpi-eval-90s/aggregate/aggregated_windows.json

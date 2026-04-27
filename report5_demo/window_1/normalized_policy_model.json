@@ -1,0 +1,288 @@
+{
+  "targets": [
+    {
+      "namespace": "team-a",
+      "pod_selector": {
+        "matchLabels": {}
+      }
+    },
+    {
+      "namespace": "team-a",
+      "pod_selector": {
+        "matchLabels": {
+          "role": "api"
+        }
+      }
+    },
+    {
+      "namespace": "team-a",
+      "pod_selector": {
+        "matchLabels": {
+          "role": "client"
+        }
+      }
+    },
+    {
+      "namespace": "team-a",
+      "pod_selector": {
+        "matchLabels": {
+          "app": "api-a"
+        }
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "target": {
+        "namespace": "team-a",
+        "pod_selector": {
+          "matchLabels": {}
+        }
+      },
+      "ingress_governed": true,
+      "egress_governed": true
+    },
+    {
+      "target": {
+        "namespace": "team-a",
+        "pod_selector": {
+          "matchLabels": {
+            "role": "api"
+          }
+        }
+      },
+      "ingress_governed": true,
+      "egress_governed": false
+    },
+    {
+      "target": {
+        "namespace": "team-a",
+        "pod_selector": {
+          "matchLabels": {
+            "role": "client"
+          }
+        }
+      },
+      "ingress_governed": false,
+      "egress_governed": true
+    },
+    {
+      "target": {
+        "namespace": "team-a",
+        "pod_selector": {
+          "matchLabels": {
+            "app": "api-a"
+          }
+        }
+      },
+      "ingress_governed": false,
+      "egress_governed": true
+    }
+  ],
+  "deny_all": [
+    {
+      "direction": "Ingress",
+      "target": {
+        "namespace": "team-a",
+        "pod_selector": {
+          "matchLabels": {}
+        }
+      }
+    },
+    {
+      "direction": "Egress",
+      "target": {
+        "namespace": "team-a",
+        "pod_selector": {
+          "matchLabels": {}
+        }
+      }
+    }
+  ],
+  "allowed_flows": [
+    {
+      "direction": "Ingress",
+      "src": {
+        "fixed_namespace": "team-a",
+        "namespace_selector": null,
+        "pod_selector": {
+          "matchLabels": {
+            "role": "client"
+          }
+        }
+      },
+      "dst": {
+        "fixed_namespace": "team-a",
+        "namespace_selector": null,
+        "pod_selector": {
+          "matchLabels": {
+            "role": "api"
+          }
+        }
+      },
+      "ports": [
+        {
+          "protocol": "TCP",
+          "port": 8080
+        }
+      ],
+      "all_ports": false
+    },
+    {
+      "direction": "Ingress",
+      "src": {
+        "fixed_namespace": null,
+        "namespace_selector": {
+          "matchLabels": {
+            "access-group": "shared"
+          }
+        },
+        "pod_selector": {
+          "matchLabels": {
+            "role": "monitor"
+          }
+        }
+      },
+      "dst": {
+        "fixed_namespace": "team-a",
+        "namespace_selector": null,
+        "pod_selector": {
+          "matchLabels": {
+            "role": "api"
+          }
+        }
+      },
+      "ports": [
+        {
+          "protocol": "TCP",
+          "port": 8080
+        }
+      ],
+      "all_ports": false
+    },
+    {
+      "direction": "Egress",
+      "src": {
+        "fixed_namespace": "team-a",
+        "namespace_selector": null,
+        "pod_selector": {
+          "matchLabels": {
+            "role": "client"
+          }
+        }
+      },
+      "dst": {
+        "fixed_namespace": "team-a",
+        "namespace_selector": null,
+        "pod_selector": {
+          "matchLabels": {
+            "role": "api"
+          }
+        }
+      },
+      "ports": [
+        {
+          "protocol": "TCP",
+          "port": 8080
+        }
+      ],
+      "all_ports": false
+    },
+    {
+      "direction": "Egress",
+      "src": {
+        "fixed_namespace": "team-a",
+        "namespace_selector": null,
+        "pod_selector": {
+          "matchLabels": {
+            "role": "client"
+          }
+        }
+      },
+      "dst": {
+        "fixed_namespace": null,
+        "namespace_selector": {
+          "matchLabels": {
+            "kubernetes.io/metadata.name": "kube-system"
+          }
+        },
+        "pod_selector": {
+          "matchLabels": {}
+        }
+      },
+      "ports": [
+        {
+          "protocol": "UDP",
+          "port": 53
+        },
+        {
+          "protocol": "TCP",
+          "port": 53
+        }
+      ],
+      "all_ports": false
+    },
+    {
+      "direction": "Egress",
+      "src": {
+        "fixed_namespace": "team-a",
+        "namespace_selector": null,
+        "pod_selector": {
+          "matchLabels": {
+            "app": "api-a"
+          }
+        }
+      },
+      "dst": {
+        "fixed_namespace": null,
+        "namespace_selector": {
+          "matchLabels": {}
+        },
+        "pod_selector": {
+          "matchLabels": {}
+        }
+      },
+      "ports": [
+        {
+          "protocol": "TCP",
+          "port": 6443
+        }
+      ],
+      "all_ports": false
+    },
+    {
+      "direction": "Egress",
+      "src": {
+        "fixed_namespace": "team-a",
+        "namespace_selector": null,
+        "pod_selector": {
+          "matchLabels": {
+            "app": "api-a"
+          }
+        }
+      },
+      "dst": {
+        "fixed_namespace": null,
+        "namespace_selector": {
+          "matchLabels": {
+            "kubernetes.io/metadata.name": "kube-system"
+          }
+        },
+        "pod_selector": {
+          "matchLabels": {}
+        }
+      },
+      "ports": [
+        {
+          "protocol": "UDP",
+          "port": 53
+        },
+        {
+          "protocol": "TCP",
+          "port": 53
+        }
+      ],
+      "all_ports": false
+    }
+  ]
+}
